@@ -6,13 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="BREW DEX" />
+  <meta name="apple-mobile-web-app-title" content="HOP DEX" />
   <meta name="theme-color" content="#f2e2ba" id="themeColorMeta" />
-  <title>BREW DEX — Гид по 100 стилям пива</title>
+  <title>HOP DEX — Гид по стилям пива</title>
 
   <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
   <link id="faviconIcon" rel="icon" type="image/svg+xml" href="" />
   <link id="manifestLink" rel="manifest" href="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
   <style>
     :root {
@@ -145,6 +146,7 @@
       flex-shrink: 0;
     }
 
+    .brand-title p { white-space:nowrap; }
     .brand-title h1 {
       font-size: 20px;
       font-weight: 800;
@@ -182,6 +184,7 @@
 
     .cheat-btn:hover { background: var(--surface-hover); }
     .cheat-btn:active { transform: scale(0.95); }
+    .cheat-icon { display:block; width:21px; height:21px; flex:none; }
 
     .theme-btn {
       width: 40px;
@@ -676,6 +679,50 @@
       padding: 40px 16px;
       color: var(--text-muted);
     }
+
+    .app-view { display:none; }
+    .app-view.active { display:block; }
+    .header-actions .theme-btn { width:40px; height:40px; display:grid; place-items:center; padding:0; flex-shrink:0; }
+    .view-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin:8px 0 16px; }
+    .view-heading h2 { font-size:22px; letter-spacing:-.4px; margin:7px 0 3px; }
+    .view-heading p { color:var(--text-muted); font-size:13px; line-height:1.4; }
+    .back-catalog { border:1px solid var(--border); background:var(--surface); color:var(--text-main); border-radius:11px; padding:9px 11px; font-size:12px; font-weight:700; white-space:nowrap; }
+    .origin-map { position:relative; width:100%; height: min(62vh, 560px); min-height:320px; border:1px solid var(--border); border-radius:18px; overflow:hidden; background:#dce5df; box-shadow:var(--shadow); z-index:0; }
+    .origin-map .leaflet-container { width:100%; height:100%; font:inherit; background:#dce5df; }
+    .map-controls { display:flex; align-items:center; gap:7px; margin:0 0 10px; }
+    .map-controls button { width:34px;height:34px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-main);font-size:18px;font-weight:700; }
+    .map-controls span { color:var(--text-muted);font-size:11px;margin-left:4px; }
+    .hop-map-pin { display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#2b2117;border:2px solid #e3a23b;color:#fff8e9;font-size:12px;font-weight:850;box-shadow:0 2px 7px #24180d66; }
+    [data-theme="dark"] .hop-map-pin { background:#e5a13b;border-color:#21170f;color:#24180d; }
+    .hop-map-pin.active { transform:scale(1.25);box-shadow:0 0 0 5px #e3a23b55,0 2px 7px #24180d66; }
+    .leaflet-popup-content-wrapper,.leaflet-popup-tip { background:var(--surface-solid);color:var(--text-main); }
+    .leaflet-popup-content { margin:13px 15px;font:600 13px/1.4 inherit; }
+    .map-credit { font-size:10px;color:var(--text-muted);margin:8px 3px 14px; } .map-credit a { color:inherit; } .map-summary { color:var(--text-muted);font-size:12px;margin:0 2px 9px; } .country-popup-title{font-weight:850;font-size:16px;margin:0 0 4px}.country-popup-meta{font-size:12px;color:var(--text-muted);margin-bottom:10px}.country-style-list{display:grid;gap:7px;max-height:300px;overflow:auto;min-width:250px;max-width:min(76vw,340px);padding-right:2px}.country-style-row{display:grid;grid-template-columns:minmax(0,1fr) 38px;align-items:center;gap:8px;min-height:42px;padding:4px 5px 4px 10px;border:1px solid var(--border);background:var(--surface);border-radius:10px}.country-style-name{font-size:13px;line-height:1.25;font-weight:650;color:var(--text-main);overflow-wrap:anywhere}.country-style-open{width:36px;height:34px;border:1px solid var(--border);border-radius:8px;background:var(--accent-soft);color:var(--text-main);font-size:18px;font-weight:800;cursor:pointer}.country-style-open:active{transform:scale(.94);background:var(--accent)}
+    .style-card-actions { display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px; }
+    .style-card-actions .untappd-btn,.style-card-actions .map-style-btn { width:100%;min-width:0;min-height:42px;padding:10px 8px;border-radius:12px;font-size:13px; }
+    .map-style-btn { display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);color:var(--text-main);font-weight:800;text-decoration:none; }
+    .map-style-btn:active { transform:scale(.98); }
+    .style-atlas { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;position:relative; }
+    .atlas-trunk { border:1px solid var(--border);border-radius:18px;background:var(--surface);padding:14px;position:relative;overflow:hidden; }
+    .atlas-root { display:flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;margin:0 auto 19px;background:var(--surface-solid);border:2px solid var(--accent);box-shadow:0 0 0 6px var(--accent-soft);font-size:20px;font-weight:900;letter-spacing:1px;position:relative; }
+    .atlas-root:after { content:"";position:absolute;top:100%;left:50%;height:18px;border-left:2px solid var(--accent); }
+    .atlas-branch { position:relative;margin:0 0 13px;padding:12px 10px 10px;border:1px solid var(--border);border-radius:13px;background:var(--surface-solid); }
+    .atlas-branch:before { content:"";position:absolute;left:50%;bottom:100%;height:8px;border-left:1px solid var(--accent); }
+    .atlas-branch-head { display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.2px; }
+    .atlas-branch-head small { color:var(--text-muted);font-size:10px;font-weight:600; }
+    .atlas-nodes { display:flex;flex-wrap:wrap;justify-content:center;gap:7px; }
+    .atlas-node { position:relative;border:1px solid var(--border);border-radius:999px;padding:7px 10px;background:var(--surface);color:var(--text-main);text-align:center;max-width:100%;font-size:10.5px;font-weight:700;line-height:1.2; }
+    .atlas-node:before { content:"";position:absolute;left:50%;bottom:100%;height:7px;border-left:1px solid var(--border); }
+    .atlas-node:active { transform:scale(.97); }
+    .atlas-branch-toggle { width:100%;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;padding:2px 0; }
+    .atlas-branch.collapsed .atlas-branch-head { color:#21180f; }
+    [data-theme="dark"] .atlas-branch.collapsed .atlas-branch-head { color:#f1e8dc; }
+    .atlas-branch:not(.collapsed) .atlas-branch-head { color:var(--accent); }
+    .atlas-branch.collapsed .atlas-nodes { display:none; }
+    .atlas-branch.collapsed .atlas-branch-head { margin:0; }
+    @media(max-width:620px) { .style-atlas { grid-template-columns:1fr;gap:12px; } .atlas-root { width:76px;height:76px;font-size:17px; } }
+    @media(max-width:430px) { .brand { gap:8px; } .brand-logo { width:38px;height:38px; } .brand-title p { white-space:nowrap; }
+    .brand-title h1 { font-size:18px; } .brand-title p { font-size:11px; letter-spacing:-.15px; } .header-actions { gap:5px; } .header-actions .theme-btn { width:36px;height:36px; } .cheat-btn { display:grid; place-items:center; width:36px; height:36px; padding:0; font-size:0; flex-shrink:0; }   .map-style-list { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -685,22 +732,27 @@
   <div class="app-wrap">
     <header>
       <div class="brand">
-        <img id="headerLogo" class="brand-logo" alt="BREW DEX" />
+        <img id="headerLogo" class="brand-logo" alt="HOP DEX" />
         <div class="brand-title">
-          <h1>BREW DEX</h1>
-          <p>Карманный гид по 100 стилям пива</p>
+          <h1>HOP DEX</h1>
+          <p>Гид по стилям пива</p>
         </div>
       </div>
       <div class="header-actions">
-        <button class="cheat-btn" id="openCheatBtn">Шпаргалка</button>
+        <button class="cheat-btn" id="openCheatBtn" aria-label="Шпаргалка" title="Шпаргалка"><svg class="cheat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 10.7v5.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.15" fill="currentColor"/></svg></button>
+        <button class="theme-btn" id="mapViewBtn" title="Карта происхождения" aria-label="Карта происхождения">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/><path d="M12 8.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
+        </button>
+        <button class="theme-btn" id="atlasViewBtn" title="Атлас стилей" aria-label="Атлас стилей">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="19" r="2.3"/><circle cx="19" cy="19" r="2.3"/><path d="M12 7.5v4M12 11.5 5 16.7M12 11.5l7 5.2"/></svg>
+        </button>
         <button class="theme-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">
-          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
+          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
         </button>
       </div>
     </header>
 
+    <section id="catalogView" class="app-view active">
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="8"></circle>
@@ -720,17 +772,29 @@
     <div class="flavors-row" id="flavorTags"></div>
 
     <div class="meta-bar">
-      <span id="resultsCount">Показано: 100 стилей</span>
+      <span id="resultsCount">Показано: все стили</span>
       <button class="reset-filters-btn" id="resetFiltersBtn">↺ Сбросить</button>
     </div>
 
     <main class="cards-grid" id="cardsGrid"></main>
+    </section>
+    <section id="mapView" class="app-view" aria-label="Карта происхождения стилей">
+      <div class="view-heading"><div><span class="family-badge">География пива</span><h2>Карта происхождения</h2><p>Места, где рождались стили и пивные традиции.</p></div><button class="back-catalog" data-back-catalog>← Каталог</button></div>
+      <div class="map-summary" id="mapCount">Страны происхождения стилей</div>
+      <div id="originMap" class="origin-map"></div>
+      <p class="map-credit">Картографические данные © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>.</p>
+    </section>
+    <section id="atlasView" class="app-view" aria-label="Атлас пивных стилей">
+      <div class="view-heading"><div><span class="family-badge">Связи и эволюция</span><h2>Атлас стилей</h2><p>Семейства, направления и близкие стили.</p></div><button class="back-catalog" data-back-catalog>← Каталог</button></div>
+      <div id="styleAtlas" class="style-atlas"></div>
+    </section>
   </div>
 
   <div class="modal-overlay" id="styleModal" role="dialog" aria-modal="true">
     <div class="modal-sheet" id="modalSheet"></div>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const appIconSvg = `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -763,8 +827,8 @@
     document.getElementById("faviconIcon").href = iconDataUri;
 
     const manifest = {
-      name: "BREW DEX — Гид по 100 стилям пива",
-      short_name: "BREW DEX",
+      name: "HOP DEX — Гид по стилям пива",
+      short_name: "HOP DEX",
       start_url: "./",
       display: "standalone",
       background_color: "#16100d",
@@ -775,10 +839,14 @@
 
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       const swCode = `
-        const CACHE = 'brewdex-v5';
+        const CACHE = 'hopdex-v4';
         self.addEventListener('install', e => {
           e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
           self.skipWaiting();
+        });
+        self.addEventListener('activate', e => {
+          e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('hopdex-') && k !== CACHE || k === 'brewdex-v5').map(k => caches.delete(k)))));
+          self.clients.claim();
         });
         self.addEventListener('fetch', e => {
           e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
@@ -804,12 +872,22 @@
 
     const themeToggle = document.getElementById("themeToggle");
     const themeMeta = document.getElementById("themeColorMeta");
-    const savedTheme = localStorage.getItem("brewdex_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const savedTheme = localStorage.getItem("hopdex_theme") || localStorage.getItem("brewdex_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
       themeMeta.content = t === "dark" ? "#16100d" : "#f2e2ba";
-      localStorage.setItem("brewdex_theme", t);
+      localStorage.setItem("hopdex_theme", t);
+      const icon = document.getElementById("themeIcon");
+      if (t === "dark") {
+        icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+        themeToggle.title = "Переключить на светлую тему";
+        themeToggle.setAttribute("aria-label", "Переключить на светлую тему");
+      } else {
+        icon.innerHTML = '<path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/>';
+        themeToggle.title = "Переключить на тёмную тему";
+        themeToggle.setAttribute("aria-label", "Переключить на тёмную тему");
+      }
     }
     applyTheme(savedTheme);
     themeToggle.addEventListener("click", () => {
@@ -853,7 +931,7 @@
       { type: "flute", sampleHex: "#e5a92a", name: "Флейта", desc: "Узкая форма на ножке подчеркивает игристость и тонкую кислотность выдержанных кислых сортов.", styles: "Ламбик / гёз, крик, фрамбуаз и фруктовые ламбики" }
     ];
 
-    // 100 стилей пива (36 базовых + 64 новых, с транскрипцией для карточки)
+    // Основная база стилей пива, с транскрипцией для карточки
     const BEER_STYLES = [
       // === ЛАГЕРЫ (1–18) ===
       {
@@ -2445,8 +2523,7 @@
       }
     ];
 
-    // Проверка и гарантированное выравнивание до ровно 100 стилей
-    // (Добавляем недостающие 36 классических стилей до точной сотни)
+    // Дополнительные классические и региональные стили
     const EXTRA_36_STYLES = [
       {
         id: "dortmunder-export", family: "Лагеры", name: "Дортмундский Экспорт", en: "Dortmunder Export", phonetic: "Дортмундер Экспорт",
@@ -3035,8 +3112,8 @@
       }
     ];
 
-    // Объединяем в единый массив ровно из 100 стилей
-    const ALL_STYLES = [...BEER_STYLES, ...EXTRA_36_STYLES].slice(0, 100);
+    // Единый каталог: показываем все стили из базы без искусственного ограничения.
+    const ALL_STYLES = [...BEER_STYLES, ...EXTRA_36_STYLES];
 
     const FAMILIES = [
       "Все",
@@ -3107,7 +3184,7 @@
       if (list.length === 0) {
         cardsGridEl.innerHTML = `
           <div class="empty-state" style="grid-column: 1/-1;">
-            Ничего не найдено. Нажмите «↺ Сбросить», чтобы увидеть все 100 стилей.
+            Ничего не найдено. Нажмите «↺ Сбросить», чтобы увидеть весь каталог.
           </div>
         `;
         return;
@@ -3195,6 +3272,11 @@
           <p>${s.history}</p>
         </div>
 
+        <div class="section-block origin-detail-card">
+          <div class="section-title">Регион происхождения</div>
+          <p class="section-text">${originDescriptionForStyle(s.id)}</p>
+        </div>
+
         <div class="section-block">
           <div class="section-title">Вкусовые маркеры</div>
           <div class="tags-list">
@@ -3212,15 +3294,16 @@
           <div class="beers-list">${beersHtml}</div>
         </div>
 
-        <div class="untappd-actions">
-          <a class="untappd-btn" href="${untappdSearchUrl(s.en)}" target="_blank" rel="noopener noreferrer">
-            Все сорта стиля в Untappd ↗
-          </a>
+        <div class="style-card-actions">
+          <a class="untappd-btn" href="${untappdSearchUrl(s.en)}" target="_blank" rel="noopener noreferrer">Untappd ↗</a>
+          ${ORIGIN_POINTS[s.id] ? `<button class="map-style-btn" id="showStyleOnMapBtn" type="button">На карте ↗</button>` : `<button class="map-style-btn" type="button" disabled title="Для этого стиля пока не указано место происхождения">Нет на карте</button>`}
         </div>
       `;
 
       lockModalScroll();
       document.getElementById("closeModalBtn").addEventListener("click", unlockModalScroll);
+      const mapButton = document.getElementById("showStyleOnMapBtn");
+      if (mapButton) mapButton.addEventListener("click", () => { unlockModalScroll(); showStyleOnMap(styleId); });
     }
 
     function openCheatSheet() {
@@ -3338,6 +3421,203 @@
       if (e.key === "Escape" && modalEl.classList.contains("open")) {
         unlockModalScroll();
       }
+    });
+
+
+    // География и связи: координаты обозначают исторический регион, не обязательно точку основания.
+    const ORIGIN_POINTS = {
+      "czech-pilsner": [49.7475,13.3776,"Пльзень, Чехия"], "german-pils":[51.16,10.45,"Германия; адаптация чешского пилснера"], "munich-helles":[48.137,11.576,"Мюнхен, Германия"],
+      "marzen":[48.137,11.576,"Бавария, Германия"], "festbier":[48.137,11.576,"Мюнхен, Германия"], "vienna-lager":[48.208,16.374,"Вена, Австрия"],
+      "munich-dunkel":[48.137,11.576,"Мюнхен, Германия"], "schwarzbier":[50.93,11.59,"Тюрингия, Германия"], "traditional-bock":[51.82,9.87,"Айнбек, Германия"],
+      "doppelbock":[48.137,11.576,"Мюнхен, Германия"], "eisbock":[50.10,11.45,"Кульмбах, Германия"], "czech-pale-lager":[49.2,16.61,"Моравия, Чехия"],
+      "apa":[45.52,-122.68,"США, Тихоокеанский Северо-Запад"], "west-coast-ipa":[32.72,-117.16,"Сан-Диего, США"], "neipa":[42.66,-72.2,"Новая Англия, США"],
+      "double-ipa":[37.77,-122.42,"Калифорния, США"], "english-ipa":[51.51,-0.13,"Англия"], "english-bitter":[52.48,-1.89,"Англия, Мидлендс"],
+      "kolsch":[50.94,6.96,"Кёльн, Германия"], "altbier":[51.23,6.78,"Дюссельдорф, Германия"], "hefeweizen":[48.14,11.58,"Бавария, Германия"],
+      "witbier":[50.78,4.89,"Хугарден, Бельгия"], "irish-stout":[53.35,-6.26,"Дублин, Ирландия"], "porter":[51.51,-0.13,"Лондон, Англия"],
+      "baltic-porter":[54.35,18.65,"Балтийский регион"], "belgian-blond":[50.85,4.35,"Бельгия"], "belgian-dubbel":[51.18,5.12,"Вестмалле, Бельгия"],
+      "belgian-tripel":[51.18,5.12,"Вестмалле, Бельгия"], "quadrupel":[51.54,5.12,"Конингсхувен, Нидерланды"], "saison":[50.5,3.5,"Эно, Бельгия"],
+      "gose":[51.90,10.43,"Гослар, Германия; позднее Лейпциг"], "berliner-weisse":[52.52,13.405,"Берлин, Германия"], "gueuze":[50.8,4.3,"Пайоттенланд, Бельгия"],
+      "kriek":[50.8,4.3,"Пайоттенланд, Бельгия"], "flanders-red":[50.93,3.13,"Западная Фландрия, Бельгия"], "rauchbier":[49.89,10.9,"Бамберг, Германия"],
+      "sahti":[61.0,25.0,"Финляндия"], "gruit":[51.5,5.0,"Северо-Западная Европа"], "pumpkin-ale":[42.36,-71.06,"Новая Англия, США"],
+      "piwo-grodziskie":[52.07,16.37,"Гродзиск-Велькопольски, Польша"], "kentucky-common":[38.25,-85.76,"Луисвилл, США"],
+      "california-common":[37.77,-122.42,"Сан-Франциско, США"], "mexican-lager":[19.43,-99.13,"Мексика"], "australian-sparkling-ale":[-33.87,151.21,"Сидней, Австралия"],
+      "nz-pilsner":[-41.29,174.78,"Новая Зеландия"], "chicha":[-13.53,-71.97,"Анды, Перу"], "gotlandsdricke":[57.47,18.5,"Готланд, Швеция"]
+    };
+    Object.assign(ORIGIN_POINTS, {
+      "czech-dark-lager":[50.08,14.43,"Чехия"],"czech-amber-lager":[49.75,13.38,"Пльзень, Чехия"],"german-pils":[53.53,7.61,"Фрисландия, Германия"],"maibock":[48.14,11.58,"Бавария, Германия"],"american-lager":[40.71,-74,"США, индустриальные пивоваренные центры"],"kellerbier":[49.45,11.08,"Франкония, Германия"],
+      "cold-ipa":[45.52,-122.68,"США, современный крафт"],"italian-pilsner":[45.46,9.19,"Милан, Италия"],"triple-ipa":[37.77,-122.42,"Калифорния, США"],"black-ipa":[43.61,-72.97,"Вермонт, США; позднее Тихоокеанский Северо-Запад"],"red-ipa":[45.52,-122.68,"Тихоокеанский Северо-Запад, США"],"rye-ipa":[40.71,-74,"США, современный крафт"],"belgian-ipa":[50.85,4.35,"Бельгия / современная интерпретация IPA"],
+      "ordinary-bitter":[51.51,-0.13,"Англия"],"english-mild":[52.48,-1.89,"Мидлендс, Англия"],"english-brown-ale":[54.98,-1.61,"Северо-Восточная Англия"],"american-brown-ale":[40.71,-74,"США, современный крафт"],"american-amber-ale":[37.77,-122.42,"Калифорния, США"],"irish-red":[53.35,-6.26,"Ирландия"],"cream-ale":[42.33,-83.05,"Северо-Восток США"],"blonde-ale":[40.71,-74,"США, современный крафт"],
+      "dunkelweizen":[48.14,11.58,"Бавария, Германия"],"weizenbock":[48.14,11.58,"Бавария, Германия"],"american-wheat":[40.71,-74,"США, современный крафт"],"kristallweizen":[48.14,11.58,"Бавария, Германия"],"roggenbier":[49.45,11.08,"Франкония, Германия"],"hopfenweisse":[48.14,11.58,"Бавария, Германия"],
+      "irish-extra-stout":[53.35,-6.26,"Дублин, Ирландия"],"oatmeal-stout":[51.51,-0.13,"Лондон, Англия"],"milk-stout":[51.51,-0.13,"Англия"],"pastry-stout":[40.71,-74,"США, современный крафт"],"oyster-stout":[-45.87,170.5,"Данидин, Новая Зеландия; первая коммерческая версия, 1938"],"foreign-extra-stout":[51.51,-0.13,"Британские острова / экспортные рынки"],"american-stout":[40.71,-74,"США, современный крафт"],"imperial-stout":[51.51,-0.13,"Англия, исторически"],"barrel-aged-stout":[41.88,-87.63,"Чикаго, США"],"english-porter":[51.51,-0.13,"Лондон, Англия"],"robust-porter":[40.71,-74,"США, современный крафт"],"smoked-porter":[40.71,-74,"США, современный крафт"],
+      "belgian-blond":[50.85,4.35,"Бельгия"],"belgian-single":[51.18,5.12,"Вестмалле, Бельгия"],"belgian-golden-strong":[51.03,4.48,"Мелле, Бельгия"],"belgian-dubbel":[51.18,5.12,"Вестмалле, Бельгия"],"belgian-tripel":[51.18,5.12,"Вестмалле, Бельгия"],"barleywine":[51.51,-0.13,"Англия"],"english-old-ale":[51.51,-0.13,"Англия"],"wee-heavy":[55.95,-3.19,"Шотландия"],"scottish-export":[55.95,-3.19,"Шотландия"],"wheatwine":[40.71,-74,"США, современный крафт"],"winter-warmer":[51.51,-0.13,"Британские острова"],"belgian-table-beer":[50.85,4.35,"Бельгия"],
+      "faro":[50.85,4.35,"Брюссель и Пайоттенланд, Бельгия"],"oud-bruin":[51.05,3.72,"Восточная Фландрия, Бельгия"],"american-wild-ale":[40.71,-74,"США, современный крафт"],"smoothie-sour":[40.71,-74,"США, современный крафт"],"catharina-sour":[-23.55,-46.63,"Санта-Катарина, Бразилия"],"lichtenhainer":[50.93,11.59,"Тюрингия, Германия"],"kviek-farmhouse":[60.39,5.32,"Западная Норвегия"],"rice-lager":[35.68,139.69,"Япония"],"dortmunder-export":[51.51,7.46,"Дортмунд, Германия"],"pre-prohibition-lager":[40.71,-74,"США, до Сухого закона"],"rauchbock":[49.89,10.9,"Бамберг / Франкония, Германия"],
+      "biere-de-garde":[50.63,3.06,"Северная Франция, Нор — Па-де-Кале"],"brut-ipa":[37.76,-122.45,"Сан-Франциско, Калифорния, США"],"english-golden-ale":[51.51,-0.13,"Англия"],"english-strong-bitter":[52.48,-1.89,"Мидлендс, Англия"],"ddh-ipa":[40.71,-74,"США, современный крафт"],"keller-ipa":[40.71,-74,"США, современный крафт; название отсылает к Kellerbier"],"nz-ipa":[-41.29,174.78,"Новая Зеландия"],"sour-ipa":[40.71,-74,"США, современный крафт"],"scottish-light":[55.95,-3.19,"Шотландия"],"scottish-heavy":[55.95,-3.19,"Шотландия"],"belgian-pale-ale":[50.85,4.35,"Бельгия"],"belgian-dark-ale":[50.85,4.35,"Бельгия"],"grisette":[50.45,3.95,"Эно, Валлония, Бельгия"],"american-barleywine":[40.71,-74,"США, современный крафт"],"english-barleywine":[51.51,-0.13,"Англия"],"american-strong-ale":[40.71,-74,"США, современный крафт"],"sweet-imperial-stout":[40.71,-74,"США, современный крафт"],"coffee-stout":[40.71,-74,"США, современный крафт"],"white-stout":[40.71,-74,"США, современный крафт"],"pre-prohibition-porter":[40.71,-74,"США, до Сухого закона"],"grape-ale":[45.46,9.19,"Италия, северные винодельческие регионы"],"pastry-sour":[40.71,-74,"США, современный крафт"],"tomato-gose":[40.71,-74,"США, современный крафт; вариация Gose"],"dampfbier":[48.14,11.58,"Бавария, Германия"],"zoigl":[49.75,12.18,"Верхний Пфальц, Германия"],"adambier":[51.51,7.46,"Дортмунд, Германия"],
+    });
+    const NON_LOCAL_ORIGIN_NOTES = {
+      "non-alcoholic":"Не исторический стиль одной страны, а современная категория по содержанию алкоголя; безалкогольное пиво развивалось параллельно в разных странах.",
+      "spiced-beer":"Общая категория пива со специями, травами и овощами. Подобные традиции существуют в разных регионах; единого места происхождения нет.",
+      "wood-aged-beer":"Категория по способу выдержки, а не отдельный региональный стиль. Выдержка в деревянных ёмкостях известна в разных пивных культурах.",
+      "fruit-beer":"Широкая международная категория. У отдельных подвидов есть собственная география — например, бельгийские фруктовые ламбики.",
+      "honey-beer":"Общая историческая категория, встречающаяся в разных культурах; единого подтверждённого центра происхождения нет.",
+      "braggot":"Исторический напиток на стыке пива и медовухи, известный прежде всего в британской традиции; точное место возникновения не установлено.",
+      "international-amber-lager":"Международная коммерческая категория, сформировавшаяся из европейских лагерных традиций; единственного города происхождения нет.",
+      "international-dark-lager":"Международная коммерческая категория, а не локальный исторический стиль.",
+      "brett-beer":"Современная категория по использованию Brettanomyces. Такие сорта создаются в разных странах; единого места происхождения нет.",
+      "braggot":"Исторический напиток на стыке пива и медовухи, известный прежде всего в британской традиции; точное место возникновения не установлено.",
+      "maple-beer":"Пиво с кленовым сиропом или соком — ингредиентная категория Северной Америки, но отдельного исторического стиля с единым центром происхождения нет.",
+      "chestnut-beer":"Каштановое пиво встречается в нескольких европейских горных регионах, включая Италию и Францию; единого места происхождения общей категории нет.",
+      "session-ipa":"Подстиль сформировался параллельно в США и Великобритании в 2010-х; единственного города происхождения нет.",
+      "milkshake-ipa":"Раннее развитие связано с совместными экспериментами Omnipollo (Швеция) и Tired Hands (США); это транснациональное происхождение, поэтому на карте нет одной точки.",
+      "white-ipa":"Стиль появился как совместная интерпретация американских пивоварен Deschutes (Орегон) и Boulevard (Миссури); одной точки происхождения нет.",
+      "oyster-stout":"Связь с Новой Зеландией подтверждается, но даты различаются: упоминается ранний эксперимент на Stewart Island в 1929 году, а первая известная коммерческая версия Dunedin Brewery датируется 1938 годом. На карте отмечен Данидин как место первой коммерческой версии."
+    };
+    function originDescriptionForStyle(id) {
+      if (NON_LOCAL_ORIGIN_NOTES[id]) return NON_LOCAL_ORIGIN_NOTES[id];
+      const point = ORIGIN_POINTS[id];
+      if (point) return `${point[2]}. Метка обозначает регион исторической традиции или подтверждённое место формирования направления, а не обязательно точку расположения одной пивоварни.`;
+      return "Надёжное единое место происхождения для этой категории не установлено; она объединяет несколько традиций или является международным направлением.";
+    }
+
+    function switchView(name) {
+      document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
+      document.getElementById(name + 'View').classList.add('active');
+      if (name === 'map') initOriginMap();
+      if (name === 'atlas') renderAtlas();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    document.getElementById('mapViewBtn').addEventListener('click', () => switchView('map'));
+    document.getElementById('atlasViewBtn').addEventListener('click', () => switchView('atlas'));
+    document.querySelectorAll('[data-back-catalog]').forEach(b => b.addEventListener('click', () => switchView('catalog')));
+
+    // Карта OpenStreetMap: одна метка на страну, число внутри — количество стилей.
+    // Координаты в ORIGIN_POINTS обозначают исторический регион, а не обязательно город основания.
+    let originLeafletMap = null;
+    const originMarkers = new Map();
+    const originCountryGroups = new Map();
+    let activeMapStyleId = null;
+
+    function countryForOrigin(place) {
+      const p = String(place || '').toLowerCase();
+      const rules = [
+        [/чех|морав/, 'Чехия'], [/герман|бавари|тюринг|кульмбах|айнбек|бамберг|кёльн|дюссельдорф|фрисланд|гослар|лейпциг/, 'Германия'],
+        [/австри|вена/, 'Австрия'], [/сша|сан-диего|калифорни|новая англия|луисвилл|сан-франциско|тихоокеанский северо-запад/, 'США'],
+        [/англи|лондон|мидленд|\bбритан/, 'Великобритания'], [/ирланд|дублин/, 'Ирландия'],
+        [/польш|гродзиск/, 'Польша'], [/шотланд/, 'Шотландия'], [/бельги|вестмалле|пайоттенланд|фландри|эно|хугарден/, 'Бельгия'],
+        [/нидерланд|конингсхувен/, 'Нидерланды'], [/финлян/, 'Финляндия'], [/швед|готланд/, 'Швеция'],
+        [/перу|анды/, 'Перу'], [/австрал|сидней/, 'Австралия'], [/новая зеланд/, 'Новая Зеландия'], [/мексик/, 'Мексика'], [/япони|токио/, 'Япония'], [/итал|милан|северная итал/, 'Италия'], [/франци|француз/, 'Франция'], [/норвег|западная норв/, 'Норвегия'], [/бразил|санта-катарина/, 'Бразилия'],
+        [/балтийск/, 'Балтийский регион'], [/северо-западная европ/, 'Северо-Западная Европа']
+      ];
+      for (const [re, country] of rules) if (re.test(p)) return country;
+      return 'Регион уточняется';
+    }
+
+    function buildOriginCountryGroups() {
+      originCountryGroups.clear();
+      ALL_STYLES.forEach(st => {
+        const origin = ORIGIN_POINTS[st.id];
+        if (!origin) return;
+        const [lat,lng,place] = origin;
+        const country = countryForOrigin(place);
+        if (!originCountryGroups.has(country)) originCountryGroups.set(country, []);
+        originCountryGroups.get(country).push({style:st,lat,lng,place});
+      });
+    }
+
+    function countryPopupHtml(country, items) {
+      const buttons = items.map(({style}) =>
+        `<div class="country-style-row"><span class="country-style-name">${style.name}<br><small style="color:var(--text-muted);font-weight:500">${style.en}</small></span><button type="button" class="country-style-open" data-country-style="${style.id}" aria-label="Открыть карточку: ${style.name}" title="Открыть карточку">↗</button></div>`
+      ).join('');
+      return `<div class="country-popup-title">${country}</div><div class="country-popup-meta">${items.length} ${items.length===1?'стиль':'стилей'} из каталога</div><div class="country-style-list">${buttons}</div>`;
+    }
+
+    function initOriginMap() {
+      const mapEl = document.getElementById('originMap');
+      buildOriginCountryGroups();
+      const mappedCount = [...originCountryGroups.values()].reduce((n,items)=>n+items.length,0);
+      document.getElementById('mapCount').textContent = `${originCountryGroups.size} стран и регионов · ${mappedCount} стилей с указанным происхождением`;
+      if (!window.L) {
+        mapEl.innerHTML = '<div style="padding:20px;color:var(--text-main)">Не удалось загрузить карту. Проверь подключение к интернету и обнови страницу.</div>';
+        return;
+      }
+      if (!originLeafletMap) {
+        originLeafletMap = L.map(mapEl, {
+          zoomControl:true, attributionControl:false, minZoom:2, maxZoom:12,
+          worldCopyJump:false, maxBounds:[[-75,-180],[85,180]], maxBoundsViscosity:1,
+          zoomSnap:.5, zoomDelta:.5
+        }).setView([30,12],2.5);
+
+        // Официальный публичный тайловый слой OpenStreetMap. API-ключ не требуется.
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          subdomains:'abc', minZoom:2, maxZoom:19,
+          attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>'
+        }).addTo(originLeafletMap);
+
+        originCountryGroups.forEach((items,country)=>{
+          const lat = items.reduce((sum,x)=>sum+x.lat,0)/items.length;
+          const lng = items.reduce((sum,x)=>sum+x.lng,0)/items.length;
+          const count = items.length;
+          const icon = L.divIcon({className:'',html:`<span class="hop-map-pin" aria-label="${count} стилей">${count}</span>`,iconSize:[34,34],iconAnchor:[17,17]});
+          const marker = L.marker([lat,lng],{icon,keyboard:true,title:`${country}: ${count} стилей`}).addTo(originLeafletMap);
+          marker.bindPopup(countryPopupHtml(country,items),{maxWidth:290,minWidth:205,closeButton:true});
+          marker.on('popupopen', e=>{
+            const el=e.popup.getElement();
+            if(!el || el.dataset.hopBound) return;
+            el.dataset.hopBound='1';
+            el.addEventListener('click',ev=>{
+              const btn=ev.target.closest('[data-country-style]');
+              if(btn) openModal(btn.dataset.countryStyle);
+            });
+          });
+          items.forEach(item=>originMarkers.set(item.style.id,{marker,point:[item.lat,item.lng],country,index:count}));
+        });
+      }
+      setTimeout(()=>originLeafletMap.invalidateSize(),100);
+    }
+
+    function showStyleOnMap(styleId) {
+      const data = originMarkers.get(styleId);
+      switchView('map');
+      if (!data) return;
+      activeMapStyleId = styleId;
+      setTimeout(()=>{
+        if (!originLeafletMap) return;
+        originLeafletMap.invalidateSize();
+        originLeafletMap.setView(data.point, Math.max(originLeafletMap.getZoom(),5), {animate:true});
+        data.marker.openPopup();
+      },140);
+    }
+
+    const ATLAS_BRANCHES = {
+      "Пилснеры и светлые лагеры": ["czech-pilsner","german-pils","czech-pale-lager","czech-dark-lager","czech-amber-lager","italian-pilsner","nz-pilsner","pre-prohibition-lager","international-amber-lager","international-dark-lager"],
+      "Баварские и крепкие лагеры": ["munich-helles","marzen","festbier","vienna-lager","munich-dunkel","schwarzbier","traditional-bock","maibock","doppelbock","eisbock","dortmunder-export","rauchbock"],
+      "IPA и хмелевые эли": ["apa","west-coast-ipa","neipa","double-ipa","triple-ipa","session-ipa","english-ipa","black-ipa","red-ipa","rye-ipa","milkshake-ipa","brut-ipa","belgian-ipa","cold-ipa","ddh-ipa","keller-ipa","nz-ipa","sour-ipa"],
+      "Британские и американские эли": ["english-bitter","ordinary-bitter","english-mild","english-brown-ale","american-brown-ale","american-amber-ale","irish-red","cream-ale","blonde-ale","english-golden-ale","english-strong-bitter","scottish-light","scottish-heavy","scottish-export","wee-heavy","english-old-ale","winter-warmer"],
+      "Пшеничные и фермерские": ["hefeweizen","witbier","dunkelweizen","weizenbock","american-wheat","kristallweizen","roggenbier","hopfenweisse","white-ipa","saison","biere-de-garde","grisette","kviek-farmhouse","sahti"],
+      "Бельгийские эли": ["belgian-blond","belgian-single","belgian-golden-strong","belgian-dubbel","belgian-tripel","quadrupel","belgian-table-beer","belgian-pale-ale","belgian-dark-ale","braggot"],
+      "Портеры и стауты": ["irish-stout","irish-extra-stout","oatmeal-stout","milk-stout","pastry-stout","oyster-stout","foreign-extra-stout","american-stout","imperial-stout","barrel-aged-stout","english-porter","robust-porter","baltic-porter","smoked-porter","coffee-stout","white-stout","sweet-imperial-stout","pre-prohibition-porter"],
+      "Кислые и дикие эли": ["gose","berliner-weisse","gueuze","kriek","faro","flanders-red","oud-bruin","american-wild-ale","brett-beer","smoothie-sour","catharina-sour","fruit-beer","pastry-sour","tomato-gose","lichtenhainer"],
+      "Исторические и региональные": ["piwo-grodziskie","rauchbier","kentucky-common","california-common","gruit","pumpkin-ale","zoigl","adambier","gotlandsdricke","chicha","maple-beer","chestnut-beer","honey-beer","dampfbier"]
+    };
+    function renderAtlas() {
+      const used = new Set();
+      const lagerKeys = ["Пилснеры и светлые лагеры","Баварские и крепкие лагеры"];
+      const makeTree = (title, root, keys) => {
+        const groups = keys.map(key => {
+          const styles=(ATLAS_BRANCHES[key]||[]).map(id=>ALL_STYLES.find(st=>st.id===id)).filter(Boolean);
+          styles.forEach(st=>used.add(st.id));
+          return styles.length ? `<section class="atlas-branch collapsed"><button type="button" class="atlas-branch-head atlas-branch-toggle" aria-expanded="false"><span>${key}</span><small>${styles.length} стилей ▸</small></button><div class="atlas-nodes">${styles.map(st=>`<button class="atlas-node" data-atlas-style="${st.id}" title="${st.en}">${st.name}</button>`).join('')}</div></section>` : '';
+        }).join('');
+        return `<section class="atlas-trunk"><div class="atlas-root">${root}</div>${groups}</section>`;
+      };
+      const aleKeys=Object.keys(ATLAS_BRANCHES).filter(k=>!lagerKeys.includes(k));
+      let html=makeTree('Эли','ALE',aleKeys)+makeTree('Лагеры','LAGER',lagerKeys);
+      const other=ALL_STYLES.filter(st=>!used.has(st.id));
+      if(other.length) html+=`<section class="atlas-trunk"><div class="atlas-root">OTHER</div><section class="atlas-branch collapsed"><button type="button" class="atlas-branch-head atlas-branch-toggle" aria-expanded="false"><span>Другие и смешанные стили</span><small>${other.length} стилей ▸</small></button><div class="atlas-nodes">${other.map(st=>`<button class="atlas-node" data-atlas-style="${st.id}">${st.name}</button>`).join('')}</div></section></section>`;
+      document.getElementById('styleAtlas').innerHTML=html;
+    }
+    document.getElementById('styleAtlas').addEventListener('click',e=>{
+      const style=e.target.closest('[data-atlas-style]'); if(style){openModal(style.dataset.atlasStyle);return;}
+      const toggle=e.target.closest('.atlas-branch-toggle'); if(toggle){const branch=toggle.closest('.atlas-branch');branch.classList.toggle('collapsed');toggle.setAttribute('aria-expanded',String(!branch.classList.contains('collapsed')));const small=toggle.querySelector('small');if(small)small.textContent=small.textContent.replace(/[▾▸]$/,branch.classList.contains('collapsed')?'▸':'▾');}
     });
 
     renderFilters();
