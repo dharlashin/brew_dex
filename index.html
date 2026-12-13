@@ -741,6 +741,9 @@
     .section-nav-item{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 13px;border:0;border-radius:13px;background:transparent;color:var(--text-main);text-align:left;font:inherit;font-size:15px;font-weight:680;line-height:1.25;cursor:pointer;transition:background .16s ease,transform .16s ease}
     .section-nav-item:not(:last-child){border-bottom:1px solid var(--border);border-bottom-left-radius:0;border-bottom-right-radius:0}
     .section-nav-item:active{transform:scale(.985)}
+    .section-nav-item[data-section="doodle"]{margin-bottom:5px;border:1px solid var(--accent);border-radius:13px;background:var(--accent-soft);color:var(--accent);font-weight:800}
+    .section-nav-item[data-section="doodle"] .nav-icon{color:var(--accent)}
+    .section-nav-item[data-section="doodle"]:hover,.section-nav-item[data-section="doodle"]:active{background:var(--accent-soft);filter:brightness(1.04)}
     .section-nav-item:active,.section-nav-item:hover{background:var(--accent-soft)}
     .section-nav-item .nav-icon{width:31px;height:31px;flex:none;color:var(--accent);display:grid;place-items:center}.section-nav-item .nav-icon svg{width:29px;height:29px;display:block;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
     .learning-intro{font-size:13px;line-height:1.5;color:var(--text-muted);margin:-7px 0 16px}
@@ -791,6 +794,49 @@
     @media(max-width:650px){.flavor-wheel-shell{grid-template-columns:1fr;gap:10px}.flavor-wheel-svg{max-width:440px}.ingredient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.history-layout{grid-template-columns:1fr;gap:10px}.history-timeline{display:flex;overflow-x:auto;overflow-y:hidden;padding-bottom:5px;scrollbar-width:none;-ms-overflow-style:none}.history-timeline::-webkit-scrollbar{display:none;width:0;height:0}.history-era{flex:none}.process-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:430px){.section-nav-btn{width:36px;height:36px}.section-nav-panel{top:calc(env(safe-area-inset-top, 14px) + 56px)}}
 
+
+    /* Doodle Beer — интерактивная пивная алхимия в общей стилистике HOP DEX */
+    .doodle-progress-card{padding:13px 15px;border:1px solid var(--border);border-radius:15px;background:var(--surface);margin:0 0 13px}
+    .doodle-progress-top,.doodle-progress-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .doodle-progress-top strong{font-size:13px;font-weight:800}.doodle-progress-top span,.doodle-progress-meta{font-size:11px;color:var(--text-muted)}
+    .doodle-progress-track{height:6px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin:10px 0 7px}
+    .doodle-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:var(--accent);transition:width .25s ease}
+    .doodle-composer{padding:13px;border:1px solid var(--border);border-radius:16px;background:var(--surface);margin-bottom:12px}
+    .doodle-slots{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:8px}
+    .doodle-slot{min-width:0;min-height:62px;padding:9px 7px;border:1px dashed var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;color:var(--text-muted);font-size:11px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;background:var(--surface-solid)}
+    .doodle-slot.filled{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--text-main)}
+    .doodle-slot-number{width:19px;height:19px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--accent);font-size:10px;font-weight:850}
+    .doodle-plus{text-align:center;color:var(--accent);font-size:20px;font-weight:700}
+    .doodle-combine-btn{width:100%;min-height:42px;margin-top:10px;border:0;border-radius:11px;background:var(--accent);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:opacity .15s,transform .15s}
+    .doodle-combine-btn:disabled{opacity:.42;cursor:default}.doodle-combine-btn:not(:disabled):active{transform:scale(.985)}
+    .doodle-result{padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--surface);margin-bottom:17px;min-height:118px}
+    .doodle-result-empty{min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px}
+    .doodle-result-mark{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:19px;font-weight:500}
+    .doodle-result-empty strong{font-size:13px}.doodle-result-empty p{max-width:420px;color:var(--text-muted);font-size:11.5px;line-height:1.45}
+    .doodle-result-kicker{font-size:10px;letter-spacing:.55px;text-transform:uppercase;font-weight:850;color:var(--accent);margin-bottom:5px}
+    .doodle-result h3{font-size:18px;line-height:1.2;margin-bottom:5px;overflow-wrap:anywhere}
+    .doodle-result p{font-size:12px;line-height:1.5;color:var(--text-muted);margin-bottom:9px}
+    .doodle-result-status{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:8px;background:var(--accent-soft);color:var(--text-main);font-size:10px;font-weight:750;margin:2px 0 8px}
+    .doodle-style-heading{font-size:11px;font-weight:800;margin:10px 0 6px}
+    .doodle-style-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .doodle-style-link{min-width:0;min-height:36px;padding:7px 9px;border:1px solid var(--border);border-radius:9px;background:var(--surface-solid);color:var(--text-main);font:inherit;font-size:11px;font-weight:650;line-height:1.25;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+    .doodle-style-link:active{background:var(--accent-soft)}
+    .doodle-show-all{margin-top:7px;padding:7px 0;border:0;background:transparent;color:var(--accent);font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+    .doodle-inventory-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:9px}
+    .doodle-inventory-head .section-title{margin:0 0 2px}.doodle-inventory-head p{font-size:11px;line-height:1.35;color:var(--text-muted)}
+    .doodle-reset{flex:none;padding:7px 9px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text-muted);font:inherit;font-size:10px;font-weight:700;cursor:pointer}
+    .doodle-inventory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .doodle-element{position:relative;min-width:0;min-height:91px;padding:9px 5px 8px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text-main);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;overflow:hidden}
+    .doodle-element:active{transform:scale(.97)}.doodle-element.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+    .doodle-element-art{width:27px;height:27px;display:grid;place-items:center;color:var(--accent);flex:none}.doodle-element-art svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    .doodle-element-name{display:block;max-width:100%;font-size:10.5px;font-weight:750;line-height:1.18;overflow-wrap:anywhere;hyphens:auto}
+    .doodle-element-kind{display:block;max-width:100%;font-size:9px;line-height:1.15;color:var(--text-muted);overflow-wrap:anywhere}
+    .doodle-element.selected:after{content:"✓";position:absolute;top:5px;right:6px;color:var(--accent);font-size:10px;font-weight:900}
+    .doodle-element.new-element:before{content:"НОВОЕ";position:absolute;top:5px;left:5px;padding:2px 4px;border-radius:4px;background:var(--accent);color:#fff;font-size:7px;font-weight:850;letter-spacing:.2px}
+    .doodle-note{margin:12px 2px 4px;color:var(--text-muted);font-size:10px;line-height:1.45}
+    @media(max-width:520px){.doodle-inventory{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.doodle-element{min-height:88px}.doodle-style-list{grid-template-columns:1fr}.doodle-inventory-head{align-items:center}}
+    @media(max-width:360px){.doodle-slots{gap:5px}.doodle-slot{font-size:10px;min-height:58px}.doodle-element-name{font-size:10px}}
+
   </style>
 </head>
 <body>
@@ -812,12 +858,14 @@
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
           <nav class="section-nav-panel" id="sectionNavPanel" aria-label="Разделы приложения">
+            <button class="section-nav-item" data-section="doodle"><span class="nav-icon"><svg viewBox="0 0 32 32"><g transform="rotate(-12 11 12)"><rect x="4.5" y="5.5" width="13" height="13" rx="3"/><circle cx="8.5" cy="9.5" r=".9"/><circle cx="13.5" cy="14.5" r=".9"/></g><g transform="rotate(10 22 21)"><rect x="15" y="14.5" width="13" height="13" rx="3"/><circle cx="19" cy="18.5" r=".9"/><circle cx="24" cy="23.5" r=".9"/><circle cx="24" cy="18.5" r=".9"/></g></svg></span>Doodle Beer</button>
             <button class="section-nav-item" data-section="map"><span class="nav-icon"><svg viewBox="0 0 32 32"><path d="M5 7.5 12 4l8 3 7-3v20.5l-7 3-8-3-7 3z"/><path d="M12 4v20.5M20 7v20.5"/><path d="M16 10.5c-2.1 0-3.7 1.6-3.7 3.6 0 2.7 3.7 6.4 3.7 6.4s3.7-3.7 3.7-6.4c0-2-1.6-3.6-3.7-3.6Z"/><circle cx="16" cy="14" r="1"/></svg></span>Карта происхождения</button>
             <button class="section-nav-item" data-section="atlas"><span class="nav-icon"><svg viewBox="0 0 32 32"><path d="m4.5 7.5 6.5-3 10 3 6.5-3v20l-6.5 3-10-3-6.5 3z"/><path d="M11 4.5v20M21 7.5v20"/></svg></span>Атлас стилей</button>
             <button class="section-nav-item" data-section="cheat"><span class="nav-icon"><svg viewBox="0 0 32 32"><path d="M8 5.5h12l5 5V27H8z"/><path d="M20 5.5v5h5M12 15h9M12 19h9M12 23h6"/><path d="M5 9v20h17"/></svg></span>Шпаргалка</button>
             <button class="section-nav-item" data-section="flavors"><span class="nav-icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="4"/><path d="M16 4v8M27.3 12.5l-7.5 2.5M23 26l-4.5-6.2M9 26l4.5-6.2M4.7 12.5l7.5 2.5"/></svg></span>Колесо вкусов</button>
             <button class="section-nav-item" data-section="ingredients"><span class="nav-icon"><svg viewBox="0 0 32 32"><path d="M16 4c-4 5-7 8.5-7 13a7 7 0 0 0 14 0c0-4.5-3-8-7-13Z"/><path d="M12 18c.4 2.1 1.7 3.2 3.7 3.5M16 8v3"/><path d="M5 27h22"/></svg></span>Из чего делают пиво</button>
             <button class="section-nav-item" data-section="history"><span class="nav-icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 8v8l5 3M5 16h3M24 16h3M16 4v3"/></svg></span>История пива</button>
+
           </nav>
         </div>
         <button class="theme-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">
@@ -877,6 +925,28 @@
     <section id="historyView" class="app-view" aria-label="История пива">
       <div class="view-heading"><div><span class="family-badge">От древности до наших дней</span><h2>История пива</h2><p>Главные повороты пивоварения — и стили, которые можно найти в каталоге.</p></div><button class="back-catalog" data-back-catalog>← Каталог</button></div>
       <div class="history-layout"><div class="history-timeline" id="historyTimeline"></div><article class="history-content" id="historyContent"></article></div>
+    </section>
+    <section id="doodleView" class="app-view" aria-label="Doodle Beer — пивная алхимия">
+      <div class="view-heading"><div><span class="family-badge">Интерактивное исследование</span><h2>Doodle Beer</h2><p>Соединяй ингредиенты и технологии, открывай новые понятия и знакомься со стилями пива.</p></div><button class="back-catalog" data-back-catalog>← Каталог</button></div>
+      <div class="doodle-progress-card">
+        <div class="doodle-progress-top"><strong>Твои открытия</strong><span id="doodleProgressText">0 открытий</span></div>
+        <div class="doodle-progress-track"><span id="doodleProgressFill"></span></div>
+        <div class="doodle-progress-meta"><span id="doodleElementCount">12 элементов</span><span id="doodleFamilyCount">0 из 7 направлений</span></div>
+      </div>
+      <div class="doodle-composer" aria-live="polite">
+        <div class="doodle-slots">
+          <div class="doodle-slot" id="doodleSlotOne"><span class="doodle-slot-number">1</span><span>Первый элемент</span></div>
+          <span class="doodle-plus">+</span>
+          <div class="doodle-slot" id="doodleSlotTwo"><span class="doodle-slot-number">2</span><span>Второй элемент</span></div>
+        </div>
+        <button class="doodle-combine-btn" id="doodleCombine" type="button" disabled>Соединить элементы</button>
+      </div>
+      <div class="doodle-result" id="doodleResult" aria-live="polite">
+        <div class="doodle-result-empty"><span class="doodle-result-mark">+</span><strong>Здесь появятся открытия</strong><p>Выбери два элемента ниже. Иногда результатом станет новый ингредиент или этап, а иногда — целое направление пивоварения.</p></div>
+      </div>
+      <div class="doodle-inventory-head"><div><div class="section-title">Элементы</div><p>Нажми на два элемента, чтобы попробовать их соединить.</p></div><button class="doodle-reset" id="doodleReset" type="button">Сбросить выбор</button></div>
+      <div class="doodle-inventory" id="doodleInventory"></div>
+      <div class="doodle-note">Комбинации основаны на реальных ингредиентах и пивоваренных процессах. Это игровая модель, а не технологическая инструкция.</div>
     </section>
   </div>
 
@@ -3815,9 +3885,130 @@
     document.getElementById('historyTimeline').addEventListener('click',e=>{const b=e.target.closest('[data-history-era]');if(!b)return;activeHistoryEra=b.dataset.historyEra;renderBeerHistory();});
     document.getElementById('historyContent').addEventListener('click',e=>{const b=e.target.closest('[data-learning-style]');if(b)openModal(b.dataset.learningStyle);});
 
+    // Doodle Beer: игровые комбинации как интерактивный способ исследовать существующие стили.
+    const DOODLE_BASE = [
+      {id:'water',name:'Вода',kind:'Основа',art:'<svg viewBox="0 0 32 32"><path d="M16 3.5C12 9 7.5 14 7.5 19a8.5 8.5 0 0 0 17 0c0-5-4.5-10-8.5-15.5Z"/><path d="M12 20c.4 2.1 1.7 3.3 3.7 3.7"/></svg>'},
+      {id:'grain',name:'Зерно',kind:'Сырьё',art:'<svg viewBox="0 0 32 32"><path d="M16 28V5M16 11c-5-1-7-4-7-7 5 0 7 3 7 7ZM16 16c5-1 7-4 7-7-5 0-7 3-7 7ZM16 21c-5-1-7-4-7-7 5 0 7 3 7 7Z"/></svg>'},
+      {id:'hops',name:'Хмель',kind:'Ингредиент',art:'<svg viewBox="0 0 32 32"><path d="M16 4c-4 2-6 5-6 9 0 5 3 10 6 14 3-4 6-9 6-14 0-4-2-7-6-9Z"/><path d="M10 12c4 0 8 2 12 5M10 18c4-1 8 0 12 3M16 4v23"/></svg>'},
+      {id:'yeast',name:'Дрожжи',kind:'Брожение',art:'<svg viewBox="0 0 32 32"><circle cx="11" cy="12" r="4"/><circle cx="21" cy="10" r="3"/><circle cx="19" cy="21" r="5"/><circle cx="8" cy="23" r="2"/></svg>'},
+      {id:'wheat',name:'Пшеница',kind:'Зерно',art:'<svg viewBox="0 0 32 32"><path d="M16 29V4M16 10c-4-1-5-4-5-6 4 0 5 2 5 6ZM16 16c-4-1-5-4-5-6 4 0 5 2 5 6ZM16 22c-4-1-5-4-5-6 4 0 5 2 5 6ZM16 10c4-1 5-4 5-6-4 0-5 2-5 6ZM16 16c4-1 5-4 5-6-4 0-5 2-5 6ZM16 22c4-1 5-4 5-6-4 0-5 2-5 6Z"/></svg>'},
+      {id:'fruit',name:'Фрукты',kind:'Добавка',art:'<svg viewBox="0 0 32 32"><path d="M16 10c-7-5-12 1-10 9 1 5 5 9 10 8 5 1 9-3 10-8 2-8-3-14-10-9Z"/><path d="M16 10c0-4 2-6 6-7M16 10c-2-3-4-4-7-4"/></svg>'},
+      {id:'heat',name:'Тепло',kind:'Процесс',art:'<svg viewBox="0 0 32 32"><path d="M16 28c-6 0-10-4-9-10 1-4 4-6 5-11 4 3 4 6 4 8 2-2 3-4 3-7 5 5 7 10 4 15-1 3-4 5-7 5Z"/><path d="M16 24c-3 0-4-2-3-5 1-2 2-3 3-5 2 3 4 5 3 8-.5 1-1.5 2-3 2Z"/></svg>'},
+      {id:'cold',name:'Холод',kind:'Процесс',art:'<svg viewBox="0 0 32 32"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13M12 6l4 3 4-3M12 26l4-3 4 3M6 14l5-1-1-5M26 18l-5 1 1 5M6 18l5 1-1 5M26 14l-5-1 1-5"/></svg>'},
+      {id:'wild',name:'Дикие дрожжи',kind:'Микрофлора',art:'<svg viewBox="0 0 32 32"><path d="M16 5v4M16 23v4M5 16h4M23 16h4M8 8l3 3M21 21l3 3M24 8l-3 3M11 21l-3 3"/><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="2"/></svg>'},
+      {id:'wood',name:'Дерево',kind:'Выдержка',art:'<svg viewBox="0 0 32 32"><path d="M16 4 7 13h5l-6 7h8v8h4v-8h8l-6-7h5z"/><path d="M13 14h6M13 19h6"/></svg>'},
+      {id:'spices',name:'Специи',kind:'Добавка',art:'<svg viewBox="0 0 32 32"><path d="M16 4v24M4 16h24M7.5 7.5l17 17M24.5 7.5l-17 17"/><path d="m16 4 2 4-2 2-2-2zM28 16l-4 2-2-2 2-2zM16 28l-2-4 2-2 2 2zM4 16l4-2 2 2-2 2z"/></svg>'},
+      {id:'sugar',name:'Сахар',kind:'Добавка',art:'<svg viewBox="0 0 32 32"><path d="m6 11 8-5 8 5-8 5zM14 16v10l8-5V11M6 11v10l8 5"/><path d="m22 11 4-2 3 2-4 3"/></svg>'}
+    ];
+    const DOODLE_NEW = [
+      {id:'malt',name:'Солод',kind:'Подготовленное зерно',art:'<svg viewBox="0 0 32 32"><path d="M16 28V5M16 12c-5-1-7-4-7-7 5 0 7 3 7 7ZM16 19c5-1 7-4 7-7-5 0-7 3-7 7Z"/><path d="M7 27h18"/></svg>'},
+      {id:'mash',name:'Затор',kind:'Солод + вода',art:'<svg viewBox="0 0 32 32"><path d="M7 12h18l-2 15H9zM5 12h22M12 7c2-2 6-2 8 0"/><path d="M12 18h8M14 22h4"/></svg>'},
+      {id:'wort',name:'Сусло',kind:'Основа пива',art:'<svg viewBox="0 0 32 32"><path d="M7 10h18l-2 17H9zM5 10h22"/><path d="M11 18c2-2 3 2 5 0s3 2 5 0M12 6h8"/></svg>'},
+      {id:'hopped_wort',name:'Охмелённое сусло',kind:'Сусло + хмель',art:'<svg viewBox="0 0 32 32"><path d="M7 12h18l-2 15H9zM5 12h22"/><path d="M16 4c-3 2-4 4-4 7M16 4c3 2 4 4 4 7M12 8l4 3 4-3"/></svg>'},
+      {id:'young_beer',name:'Молодое пиво',kind:'Начало брожения',art:'<svg viewBox="0 0 32 32"><path d="M9 5h14l-1 22H10zM7 5h18"/><path d="M11 17h10M13 13c1-2 2-2 3 0s2 2 3 0"/><circle cx="13" cy="10" r="1"/><circle cx="19" cy="9" r="1"/></svg>'},
+      {id:'lager',name:'Лагерное брожение',kind:'Низовая ферментация',art:'<svg viewBox="0 0 32 32"><path d="M16 3v26M5 10l22 12M5 22l22-12M12 6l4 3 4-3M12 26l4-3 4 3"/></svg>'},
+      {id:'ale',name:'Элевое брожение',kind:'Верховая ферментация',art:'<svg viewBox="0 0 32 32"><path d="M16 4c-4 5-7 8-7 13a7 7 0 0 0 14 0c0-5-3-8-7-13Z"/><path d="M12 18c1 2 2 3 4 3"/></svg>'},
+      {id:'wheat_wort',name:'Пшеничное сусло',kind:'Зерновая основа',art:'<svg viewBox="0 0 32 32"><path d="M16 28V4M16 10c-4-1-5-4-5-6M16 16c4-1 5-4 5-6M16 22c-4-1-5-4-5-6"/><path d="M7 28h18"/></svg>'},
+      {id:'wheat_beer',name:'Пшеничное пиво',kind:'Пшеничная основа + дрожжи',art:'<svg viewBox="0 0 32 32"><path d="M9 6h14l-1 21H10zM7 6h18"/><path d="M12 17c2-3 3 3 5 0s3 3 4 0"/></svg>'},
+      {id:'roasted_malt',name:'Жареный солод',kind:'Обжарка зерна',art:'<svg viewBox="0 0 32 32"><path d="M16 28V5M16 12c-5-1-7-4-7-7 5 0 7 3 7 7ZM16 19c5-1 7-4 7-7-5 0-7 3-7 7Z"/><path d="M7 27h18"/><path d="M5 5l3-2M25 5l2-2"/></svg>'},
+      {id:'dark_beer',name:'Тёмное пиво',kind:'Жареный солод + эль',art:'<svg viewBox="0 0 32 32"><path d="M9 5h14l-1 22H10zM7 5h18"/><path d="M11 15h10M12 19h8"/><path d="M13 3h6"/></svg>'},
+      {id:'strong_ale',name:'Крепкий эль',kind:'Эль + сахар',art:'<svg viewBox="0 0 32 32"><path d="M9 5h14l-1 22H10zM7 5h18"/><path d="M12 16h8M13 20h6"/><path d="M16 2v5M13 4h6"/></svg>'},
+      {id:'wild_ferment',name:'Дикое брожение',kind:'Дикие дрожжи',art:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9"/><circle cx="12" cy="13" r="2"/><circle cx="20" cy="18" r="2"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5"/></svg>'},
+      {id:'sour_beer',name:'Кислое пиво',kind:'Фрукты + дикое брожение',art:'<svg viewBox="0 0 32 32"><path d="M9 6h14l-1 21H10zM7 6h18"/><path d="M12 17c2-3 3 3 5 0s3 3 4 0"/><path d="m16 2 1.5 2.5L20 5l-2.5 1.5L16 9l-1.5-2.5L12 5l2.5-.5z"/></svg>'},
+      {id:'barrel_beer',name:'Выдержка в дереве',kind:'Бочка и время',art:'<svg viewBox="0 0 32 32"><path d="M9 5c4 2 10 2 14 0v22c-4-2-10-2-14 0zM9 10c4 2 10 2 14 0M9 22c4-2 10-2 14 0"/><path d="M13 5v22M19 5v22"/></svg>'},
+      {id:'spiced_wort',name:'Пряное сусло',kind:'Сусло + специи',art:'<svg viewBox="0 0 32 32"><path d="M7 12h18l-2 15H9zM5 12h22"/><path d="M16 4v6M13 7h6M11 18l2 2 3-3 3 3 2-2"/></svg>'},
+      {id:'spiced_ale',name:'Пряный эль',kind:'Пряности + брожение',art:'<svg viewBox="0 0 32 32"><path d="M9 5h14l-1 22H10zM7 5h18"/><path d="M16 10v7M12.5 13.5h7M13 20h6"/></svg>'},
+      {id:'gruit_wort',name:'Грюйт',kind:'Травяная смесь',art:'<svg viewBox="0 0 32 32"><path d="M16 28V5M16 15c-5-1-7-4-7-7M16 20c5-1 7-4 7-7M16 12c3-4 6-4 8-4"/><path d="M7 28h18"/></svg>'},
+      {id:'heritage_beer',name:'Исторические традиции',kind:'Грюйт и старинные рецепты',art:'<svg viewBox="0 0 32 32"><path d="M7 7h18v21H7zM11 7V4h10v3M11 13h10M11 18h10M11 23h7"/></svg>'}
+    ];
+    const DOODLE_RECIPES = [
+      {a:'grain',b:'heat',out:'malt',text:'Зерно проращивают и сушат: так получают солод — основу большинства классических сортов пива.'},
+      {a:'malt',b:'water',out:'mash',text:'Дроблёный солод смешивают с горячей водой. Ферменты превращают часть крахмала в сахара.'},
+      {a:'mash',b:'heat',out:'wort',text:'При затирании и фильтрации получают сладкое сусло — питательную основу будущего пива.'},
+      {a:'wort',b:'hops',out:'hopped_wort',text:'Хмель добавляет суслу горечь и аромат. Время внесения меняет характер будущего пива.'},
+      {a:'hopped_wort',b:'yeast',out:'young_beer',text:'Дрожжи начинают перерабатывать сахара. Запускается брожение — появляется алкоголь и углекислый газ.'},
+      {a:'young_beer',b:'cold',out:'lager',family:'Лагеры',text:'Холодное брожение и последующая выдержка — важная часть лагерной традиции.'},
+      {a:'young_beer',b:'heat',out:'ale',family:'Эли и IPA',text:'Верховое брожение — основа множества элей, от мягких биттеров до ярких IPA.'},
+      {a:'wort',b:'wheat',out:'wheat_wort',text:'Пшеничный солод или зерно добавляют к ячменной основе. Так формируется сусло для пшеничных сортов.'},
+      {a:'wheat_wort',b:'yeast',out:'wheat_beer',family:'Пшеничное',text:'Пшеничное сусло и подходящие дрожжи дают основу для вайценов, витбиров и других пшеничных стилей.'},
+      {a:'spices',b:'water',out:'gruit_wort',text:'Смеси трав и специй, известные как грюйт, использовали для ароматизации пива до широкого распространения хмеля.'},
+      {a:'gruit_wort',b:'young_beer',out:'heritage_beer',family:'Исторические и особые',text:'Травяные смеси и старинные способы ароматизации помогают познакомиться с историческими и необычными пивными традициями.'},
+      {a:'malt',b:'heat',out:'roasted_malt',text:'Более интенсивная обжарка формирует тёмные оттенки и ноты хлебной корочки, кофе и шоколада.'},
+      {a:'roasted_malt',b:'ale',out:'dark_beer',family:'Темное и стауты',text:'Обжаренный солод в сочетании с элевым брожением лежит в основе многих портеров и стаутов.'},
+      {a:'ale',b:'sugar',out:'strong_ale',family:'Бельгия и крепкое',text:'Добавление сахара может повысить крепость и при этом сохранить сравнительно сухой профиль. Это характерно для ряда бельгийских крепких элей.'},
+      {a:'wort',b:'wild',out:'wild_ferment',text:'Дикие дрожжи и микроорганизмы запускают спонтанное или смешанное брожение — более непредсказуемый путь.'},
+      {a:'wild_ferment',b:'fruit',out:'sour_beer',family:'Кислое и дикое',text:'Фрукты и смешанное брожение встречаются в ламбиках, фруктовых кислых элях и других выразительных стилях.'},
+      {a:'young_beer',b:'wood',out:'barrel_beer',text:'Выдержка в деревянной бочке может добавить ноты ванили, дуба, специй и следы предыдущего напитка.'},
+      {a:'wort',b:'spices',out:'spiced_wort',text:'Специи и травы могут формировать характерные сезонные и региональные рецептуры.'},
+      {a:'spiced_wort',b:'yeast',out:'spiced_ale',text:'Пряные добавки в сочетании с брожением открывают отдельную ветвь традиционных и экспериментальных элей.'}
+    ];
+    const DOODLE_FAMILIES=['Лагеры','Эли и IPA','Пшеничное','Темное и стауты','Бельгия и крепкое','Кислое и дикое','Исторические и особые'];
+    const DOODLE_ELEMENT_BY_ID=new Map([...DOODLE_BASE,...DOODLE_NEW].map(x=>[x.id,x]));
+    const DOODLE_RECIPE_BY_KEY=new Map(DOODLE_RECIPES.map(r=>[[r.a,r.b].sort().join('|'),r]));
+    const DOODLE_STORE_KEY='hopdex_doodle_discoveries_v1';
+    let doodleDiscovered=[];
+    let doodleSelected=[];
+    let doodleLastResult=null;
+    let doodleShowAllStyles=false;
+    try{const saved=JSON.parse(localStorage.getItem(DOODLE_STORE_KEY)||'[]');if(Array.isArray(saved))doodleDiscovered=saved.filter(id=>DOODLE_ELEMENT_BY_ID.has(id));}catch(e){doodleDiscovered=[];}
+    function doodleSave(){try{localStorage.setItem(DOODLE_STORE_KEY,JSON.stringify(doodleDiscovered));}catch(e){}}
+    function doodleAvailable(){return [...DOODLE_BASE,...DOODLE_NEW.filter(x=>doodleDiscovered.includes(x.id))];}
+    function doodleUnlockedFamilies(){return DOODLE_RECIPES.filter(r=>r.family&&doodleDiscovered.includes(r.out)).map(r=>r.family).filter((x,i,a)=>a.indexOf(x)===i);}
+    function doodleRenderSlots(){
+      const available=DOODLE_ELEMENT_BY_ID;
+      ['doodleSlotOne','doodleSlotTwo'].forEach((id,i)=>{const el=document.getElementById(id);const item=available.get(doodleSelected[i]);el.classList.toggle('filled',!!item);el.innerHTML=item?`${item.art?`<span class="doodle-element-art">${item.art}</span>`:''}<span>${item.name}</span>`:`<span class="doodle-slot-number">${i+1}</span><span>${i===0?'Первый элемент':'Второй элемент'}</span>`;});
+      document.getElementById('doodleCombine').disabled=doodleSelected.length!==2;
+    }
+    function doodleRenderInventory(){
+      const host=document.getElementById('doodleInventory');
+      host.innerHTML=doodleAvailable().map(item=>`<button type="button" class="doodle-element ${doodleSelected.includes(item.id)?'selected':''} ${doodleDiscovered.includes(item.id)?'new-element':''}" data-doodle-element="${item.id}" aria-pressed="${doodleSelected.includes(item.id)}"><span class="doodle-element-art">${item.art}</span><span class="doodle-element-name">${item.name}</span><span class="doodle-element-kind">${item.kind}</span></button>`).join('');
+      document.getElementById('doodleElementCount').textContent=`${doodleAvailable().length} элементов`;
+      const count=doodleDiscovered.length;
+      document.getElementById('doodleProgressText').textContent=`${count} из ${DOODLE_NEW.length} открытий`;
+      document.getElementById('doodleProgressFill').style.width=`${Math.min(100,count/DOODLE_NEW.length*100)}%`;
+      document.getElementById('doodleFamilyCount').textContent=`${doodleUnlockedFamilies().length} из 7 направлений`;
+      doodleRenderSlots();
+    }
+    function doodleShowEmpty(message){
+      document.getElementById('doodleResult').innerHTML=`<div class="doodle-result-empty"><span class="doodle-result-mark">?</span><strong>${message}</strong><p>Попробуй другую пару элементов. Не каждое сочетание даёт новое открытие.</p></div>`;
+    }
+    function doodleRenderResult(recipe,isNew){
+      const item=DOODLE_ELEMENT_BY_ID.get(recipe.out);
+      const family=recipe.family;
+      const styles=family?ALL_STYLES.filter(st=>st.family===family):[];
+      const visible=doodleShowAllStyles?styles:styles.slice(0,6);
+      document.getElementById('doodleResult').innerHTML=`<div class="doodle-result-kicker">${isNew?'Новое открытие':'Уже открыто'}</div><h3>${item.name}</h3><p>${recipe.text}</p><div class="doodle-result-status">${isNew?'Открыто и добавлено в элементы':'Это сочетание уже знакомо'}</div>${family?`<div class="doodle-style-heading">Направление «${family}» · ${styles.length} ${styles.length===1?'стиль':'стилей'} из каталога</div><div class="doodle-style-list">${visible.map(st=>`<button class="doodle-style-link" type="button" data-doodle-style="${st.id}">${st.name}</button>`).join('')}</div>${styles.length>6?`<button class="doodle-show-all" type="button" id="doodleShowAll">${doodleShowAllStyles?'Свернуть список':'Показать все стили ('+styles.length+')'}</button>`:''}`:''}`;
+    }
+    function renderDoodleBeer(){
+      doodleRenderInventory();
+      if(doodleLastResult){const recipe=DOODLE_RECIPES.find(r=>r.out===doodleLastResult);if(recipe)doodleRenderResult(recipe,false);}
+    }
+    document.getElementById('doodleInventory').addEventListener('click',e=>{
+      const button=e.target.closest('[data-doodle-element]');if(!button)return;
+      const id=button.dataset.doodleElement;
+      if(doodleSelected.includes(id))doodleSelected=doodleSelected.filter(x=>x!==id);
+      else if(doodleSelected.length<2)doodleSelected.push(id);
+      else doodleSelected=[doodleSelected[1],id];
+      doodleRenderInventory();
+    });
+    document.getElementById('doodleCombine').addEventListener('click',()=>{
+      if(doodleSelected.length!==2)return;
+      const recipe=DOODLE_RECIPE_BY_KEY.get([...doodleSelected].sort().join('|'));
+      doodleSelected=[];doodleRenderInventory();
+      if(!recipe){doodleShowEmpty('Пока без открытия');return;}
+      const isNew=!doodleDiscovered.includes(recipe.out);
+      if(isNew){doodleDiscovered.push(recipe.out);doodleSave();}
+      doodleLastResult=recipe.out;doodleShowAllStyles=false;doodleRenderInventory();doodleRenderResult(recipe,isNew);
+    });
+    document.getElementById('doodleReset').addEventListener('click',()=>{doodleSelected=[];doodleRenderInventory();});
+    document.getElementById('doodleResult').addEventListener('click',e=>{
+      const style=e.target.closest('[data-doodle-style]');if(style){openModal(style.dataset.doodleStyle);return;}
+      if(e.target.closest('#doodleShowAll')){doodleShowAllStyles=!doodleShowAllStyles;const recipe=DOODLE_RECIPES.find(r=>r.out===doodleLastResult);if(recipe)doodleRenderResult(recipe,false);}
+    });
+
     // Отрисовка новых модулей при первом открытии разделов.
     const originalSwitchView=switchView;
-    switchView=function(name){originalSwitchView(name);if(name==='flavors')renderFlavorWheel();if(name==='ingredients')renderIngredients();if(name==='history')renderBeerHistory();};
+    switchView=function(name){originalSwitchView(name);if(name==='flavors')renderFlavorWheel();if(name==='ingredients')renderIngredients();if(name==='history')renderBeerHistory();if(name==='doodle')renderDoodleBeer();};
 
     renderFilters();
     renderCards();
