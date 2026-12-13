@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="HOP DEX" />
   <meta name="theme-color" content="#f2e2ba" id="themeColorMeta" />
-  <title>HOP DEX — Гид по стилям пива</title>
+  <title>HOP·DEX — Пивной гид</title>
 
   <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
   <link id="faviconIcon" rel="icon" type="image/svg+xml" href="" />
@@ -152,12 +152,18 @@
       font-weight: 800;
       letter-spacing: 0.4px;
       line-height: 1.1;
+      white-space: nowrap;
     }
 
+    .brand-dot { color: var(--accent); padding: 0 1px; }
+
     .brand-title p {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
+      letter-spacing: 0.55px;
+      line-height: 1;
+      white-space: nowrap;
     }
 
     .header-actions {
@@ -722,7 +728,69 @@
     .atlas-branch.collapsed .atlas-branch-head { margin:0; }
     @media(max-width:620px) { .style-atlas { grid-template-columns:1fr;gap:12px; } .atlas-root { width:76px;height:76px;font-size:17px; } }
     @media(max-width:430px) { .brand { gap:8px; } .brand-logo { width:38px;height:38px; } .brand-title p { white-space:nowrap; }
-    .brand-title h1 { font-size:18px; } .brand-title p { font-size:11px; letter-spacing:-.15px; } .header-actions { gap:5px; } .header-actions .theme-btn { width:36px;height:36px; } .cheat-btn { display:grid; place-items:center; width:36px; height:36px; padding:0; font-size:0; flex-shrink:0; }   .map-style-list { grid-template-columns:1fr; } }
+    .brand-title h1 { font-size:18px; } .brand-title p { font-size:10px; letter-spacing:.45px; } .header-actions { gap:5px; } .header-actions .theme-btn { width:36px;height:36px; } .cheat-btn { display:grid; place-items:center; width:36px; height:36px; padding:0; font-size:0; flex-shrink:0; }   .map-style-list { grid-template-columns:1fr; } }
+
+    /* Навигация разделов */
+    .section-nav-wrap{position:relative}
+    .section-nav-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text-main);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .section-nav-btn:active{transform:scale(.95)}
+    .section-nav-panel{position:fixed;left:50%;right:auto;top:calc(env(safe-area-inset-top, 14px) + 61px);width:min(326px,calc(100vw - 32px));padding:9px;border:1px solid var(--border);border-radius:19px;background:var(--surface-solid);box-shadow:0 18px 42px rgba(35,24,12,.24);z-index:80;display:none;transform:translateX(-50%);transform-origin:top center}
+    .section-nav-panel.open{animation:navReveal .16s ease-out}
+    @keyframes navReveal{from{opacity:0;transform:translate(-50%,-5px) scale(.98)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+    .section-nav-panel.open{display:grid;gap:4px}
+    .section-nav-item{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 13px;border:0;border-radius:13px;background:transparent;color:var(--text-main);text-align:left;font:inherit;font-size:15px;font-weight:680;line-height:1.25;cursor:pointer;transition:background .16s ease,transform .16s ease}
+    .section-nav-item:not(:last-child){border-bottom:1px solid var(--border);border-bottom-left-radius:0;border-bottom-right-radius:0}
+    .section-nav-item:active{transform:scale(.985)}
+    .section-nav-item:active,.section-nav-item:hover{background:var(--accent-soft)}
+    .section-nav-item .nav-icon{width:31px;height:31px;flex:none;color:var(--accent);display:grid;place-items:center}.section-nav-item .nav-icon svg{width:29px;height:29px;display:block;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    .learning-intro{font-size:13px;line-height:1.5;color:var(--text-muted);margin:-7px 0 16px}
+    .flavor-wheel-shell{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);gap:18px;align-items:center}
+    .flavor-wheel-svg{width:100%;max-width:440px;display:block;margin:auto;overflow:visible}
+    .flavor-wheel-segment{cursor:pointer;stroke:var(--surface-solid);stroke-width:2;transition:opacity .15s,filter .15s}
+    .flavor-wheel-segment:hover,.flavor-wheel-segment.selected{filter:brightness(1.13);stroke:var(--accent);stroke-width:3}
+    .flavor-wheel-label{font-size:12px;font-weight:800;fill:#fff;pointer-events:none;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:rgba(35,23,12,.18);stroke-width:.7px;stroke-linejoin:round}
+    .flavor-wheel-center{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.8);stroke-width:2.5;filter:drop-shadow(0 2px 5px rgba(0,0,0,.2))}
+    .flavor-wheel-center-text{display:none}
+    .flavor-detail{padding:15px;border:1px solid var(--border);border-radius:16px;background:var(--surface);min-height:220px}
+    .flavor-detail h3{font-size:17px;margin-bottom:6px}
+    .flavor-detail p{font-size:13px;line-height:1.5;color:var(--text-muted);margin-bottom:12px}
+    .flavor-tags-select{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+    .flavor-select-chip{border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-main);padding:7px 10px;font-size:12px;font-weight:650;cursor:pointer}
+    .flavor-select-chip.active{background:var(--accent);border-color:var(--accent);color:white}
+    .linked-style-list{display:grid;gap:6px;margin-top:10px}
+    .linked-style-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-main);font-size:12.5px;font-weight:650;text-align:left;cursor:pointer}
+    .linked-style-btn small{color:var(--text-muted);font-weight:500;white-space:nowrap}
+    .learning-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+    .learning-tabs::-webkit-scrollbar{display:none}
+    .learning-tab{flex:none;padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-main);font-size:12px;font-weight:700;cursor:pointer}
+    .learning-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+    .ingredient-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+    .ingredient-card{padding:14px 10px;border:1px solid var(--border);border-radius:15px;background:var(--surface);color:var(--text-main);text-align:center;cursor:pointer}
+    .ingredient-card.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+    .ingredient-card .ingredient-art{display:block;width:40px;height:40px;margin:0 auto 9px;color:var(--accent)}.ingredient-card .ingredient-art svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .ingredient-card strong{font-size:13px}
+    .ingredient-card small{display:block;margin-top:3px;color:var(--text-muted);font-size:10.5px;line-height:1.3}
+    .learning-panel{padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--surface);margin-bottom:14px}
+    .learning-panel h3{font-size:17px;margin-bottom:7px}
+    .learning-panel p{font-size:13px;line-height:1.55;color:var(--text-muted);margin-bottom:9px}
+    .effect-pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+    .effect-pills span{padding:5px 8px;border-radius:8px;background:var(--accent-soft);color:var(--text-main);font-size:11px;font-weight:650}
+    .process-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+    .process-step{padding:10px 8px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text-main);font-size:11px;font-weight:700;cursor:pointer;text-align:center}
+    .process-step.active{background:var(--accent);border-color:var(--accent);color:#fff}
+    .history-layout{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px}
+    .history-timeline{display:grid;align-content:start;gap:7px;position:relative;scrollbar-width:none;-ms-overflow-style:none}.history-timeline::-webkit-scrollbar{display:none;width:0;height:0}
+    .history-era{padding:10px 9px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text-main);font-size:11px;font-weight:750;text-align:left;cursor:pointer}
+    .history-era.active{background:var(--accent);border-color:var(--accent);color:#fff}
+    .history-content{padding:17px;border:1px solid var(--border);border-radius:16px;background:var(--surface);min-height:290px}
+    .history-date{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+    .history-content h3{font-size:19px;margin-bottom:9px}
+    .history-content p{font-size:13px;line-height:1.58;color:var(--text-muted);margin-bottom:10px}
+    .history-source{font-size:11px!important;margin:0 0 12px!important}.history-source a{color:var(--accent);font-weight:650}
+    .history-caveat{padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:11.5px;line-height:1.45;color:var(--text-main);margin:12px 0}
+    @media(max-width:650px){.flavor-wheel-shell{grid-template-columns:1fr;gap:10px}.flavor-wheel-svg{max-width:440px}.ingredient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.history-layout{grid-template-columns:1fr;gap:10px}.history-timeline{display:flex;overflow-x:auto;overflow-y:hidden;padding-bottom:5px;scrollbar-width:none;-ms-overflow-style:none}.history-timeline::-webkit-scrollbar{display:none;width:0;height:0}.history-era{flex:none}.process-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:430px){.section-nav-btn{width:36px;height:36px}.section-nav-panel{top:calc(env(safe-area-inset-top, 14px) + 56px)}}
+
   </style>
 </head>
 <body>
@@ -734,18 +802,24 @@
       <div class="brand">
         <img id="headerLogo" class="brand-logo" alt="HOP DEX" />
         <div class="brand-title">
-          <h1>HOP DEX</h1>
-          <p>Гид по стилям пива</p>
+          <h1>HOP<span class="brand-dot">·</span>DEX</h1>
+          <p>ПИВНОЙ ГИД</p>
         </div>
       </div>
       <div class="header-actions">
-        <button class="cheat-btn" id="openCheatBtn" aria-label="Шпаргалка" title="Шпаргалка"><svg class="cheat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 10.7v5.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.15" fill="currentColor"/></svg></button>
-        <button class="theme-btn" id="mapViewBtn" title="Карта происхождения" aria-label="Карта происхождения">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/><path d="M12 8.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
-        </button>
-        <button class="theme-btn" id="atlasViewBtn" title="Атлас стилей" aria-label="Атлас стилей">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2.3"/><circle cx="5" cy="19" r="2.3"/><circle cx="19" cy="19" r="2.3"/><path d="M12 7.5v4M12 11.5 5 16.7M12 11.5l7 5.2"/></svg>
-        </button>
+        <div class="section-nav-wrap">
+          <button class="section-nav-btn" id="sectionNavToggle" type="button" aria-label="Разделы HOP DEX" aria-expanded="false" title="Разделы">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <nav class="section-nav-panel" id="sectionNavPanel" aria-label="Разделы приложения">
+            <button class="section-nav-item" data-section="map"><span class="nav-icon"><svg viewBox="0 0 32 32"><path d="M5 7.5 12 4l8 3 7-3v20.5l-7 3-8-3-7 3z"/><path d="M12 4v20.5M20 7v20.5"/><path d="M16 10.5c-2.1 0-3.7 1.6-3.7 3.6 0 2.7 3.7 6.4 3.7 6.4s3.7-3.7 3.7-6.4c0-2-1.6-3.6-3.7-3.6Z"/><circle cx="16" cy="14" r="1"/></svg></span>Карта происхождения</button>
+            <button class="section-nav-item" data-section="atlas"><span class="nav-icon"><svg viewBox="0 0 32 32"><path d="m4.5 7.5 6.5-3 10 3 6.5-3v20l-6.5 3-10-3-6.5 3z"/><path d="M11 4.5v20M21 7.5v20"/></svg></span>Атлас стилей</button>
+            <button class="section-nav-item" data-section="cheat"><span class="nav-icon"><svg viewBox="0 0 32 32"><path d="M8 5.5h12l5 5V27H8z"/><path d="M20 5.5v5h5M12 15h9M12 19h9M12 23h6"/><path d="M5 9v20h17"/></svg></span>Шпаргалка</button>
+            <button class="section-nav-item" data-section="flavors"><span class="nav-icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="4"/><path d="M16 4v8M27.3 12.5l-7.5 2.5M23 26l-4.5-6.2M9 26l4.5-6.2M4.7 12.5l7.5 2.5"/></svg></span>Колесо вкусов</button>
+            <button class="section-nav-item" data-section="ingredients"><span class="nav-icon"><svg viewBox="0 0 32 32"><path d="M16 4c-4 5-7 8.5-7 13a7 7 0 0 0 14 0c0-4.5-3-8-7-13Z"/><path d="M12 18c.4 2.1 1.7 3.2 3.7 3.5M16 8v3"/><path d="M5 27h22"/></svg></span>Из чего делают пиво</button>
+            <button class="section-nav-item" data-section="history"><span class="nav-icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 8v8l5 3M5 16h3M24 16h3M16 4v3"/></svg></span>История пива</button>
+          </nav>
+        </div>
         <button class="theme-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">
           <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
         </button>
@@ -788,6 +862,22 @@
       <div class="view-heading"><div><span class="family-badge">Связи и эволюция</span><h2>Атлас стилей</h2><p>Семейства, направления и близкие стили.</p></div><button class="back-catalog" data-back-catalog>← Каталог</button></div>
       <div id="styleAtlas" class="style-atlas"></div>
     </section>
+    <section id="flavorsView" class="app-view" aria-label="Колесо вкусов">
+      <div class="view-heading"><div><span class="family-badge">Ароматика и характер</span><h2>Колесо вкусов</h2><p>Выбери вкусовое направление и найди стили каталога с таким маркером.</p></div><button class="back-catalog" data-back-catalog>← Каталог</button></div>
+      <div class="flavor-wheel-shell"><div id="flavorWheelGraphic"></div><div class="flavor-detail" id="flavorDetail"><h3>Выбери сектор колеса</h3><p>Здесь появятся вкусовые маркеры и стили, в карточках которых они отмечены.</p></div></div>
+    </section>
+    <section id="ingredientsView" class="app-view" aria-label="Из чего делают пиво">
+      <div class="view-heading"><div><span class="family-badge">Сырьё и технология</span><h2>Из чего делают пиво</h2><p>Как четыре основы и этапы варки меняют вкус в бокале.</p></div><button class="back-catalog" data-back-catalog>← Каталог</button></div>
+      <div class="ingredient-grid" id="ingredientGrid"></div>
+      <div class="learning-panel" id="ingredientDetail"></div>
+      <div class="section-title" style="margin-top:18px">Путь от зерна до бокала</div>
+      <div class="process-flow" id="processFlow"></div>
+      <div class="learning-panel" id="processDetail"><h3>Этап производства</h3><p>Выбери этап, чтобы узнать, что происходит с суслом и как это влияет на готовое пиво.</p></div>
+    </section>
+    <section id="historyView" class="app-view" aria-label="История пива">
+      <div class="view-heading"><div><span class="family-badge">От древности до наших дней</span><h2>История пива</h2><p>Главные повороты пивоварения — и стили, которые можно найти в каталоге.</p></div><button class="back-catalog" data-back-catalog>← Каталог</button></div>
+      <div class="history-layout"><div class="history-timeline" id="historyTimeline"></div><article class="history-content" id="historyContent"></article></div>
+    </section>
   </div>
 
   <div class="modal-overlay" id="styleModal" role="dialog" aria-modal="true">
@@ -827,7 +917,7 @@
     document.getElementById("faviconIcon").href = iconDataUri;
 
     const manifest = {
-      name: "HOP DEX — Гид по стилям пива",
+      name: "HOP·DEX — Пивной гид",
       short_name: "HOP DEX",
       start_url: "./",
       display: "standalone",
@@ -839,7 +929,7 @@
 
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       const swCode = `
-        const CACHE = 'hopdex-v4';
+        const CACHE = 'hopdex-v6';
         self.addEventListener('install', e => {
           e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
           self.skipWaiting();
@@ -3362,7 +3452,7 @@
       document.getElementById("closeModalBtn").addEventListener("click", unlockModalScroll);
     }
 
-    document.getElementById("openCheatBtn").addEventListener("click", openCheatSheet);
+    // Шпаргалка открывается из общего меню разделов (sectionNavPanel).
 
     resetFiltersBtn.addEventListener("click", () => {
       activeFamily = "Все";
@@ -3485,8 +3575,17 @@
       if (name === 'atlas') renderAtlas();
       window.scrollTo({top:0,behavior:'smooth'});
     }
-    document.getElementById('mapViewBtn').addEventListener('click', () => switchView('map'));
-    document.getElementById('atlasViewBtn').addEventListener('click', () => switchView('atlas'));
+    const sectionNavToggle = document.getElementById('sectionNavToggle');
+    const sectionNavPanel = document.getElementById('sectionNavPanel');
+    function closeSectionNav(){ sectionNavPanel.classList.remove('open'); sectionNavToggle.setAttribute('aria-expanded','false'); }
+    sectionNavToggle.addEventListener('click', e => { e.stopPropagation(); const opened=sectionNavPanel.classList.toggle('open'); sectionNavToggle.setAttribute('aria-expanded',String(opened)); });
+    document.addEventListener('click', e => { if(!e.target.closest('.section-nav-wrap')) closeSectionNav(); });
+    sectionNavPanel.addEventListener('click', e => {
+      const item=e.target.closest('[data-section]'); if(!item) return;
+      const section=item.dataset.section; closeSectionNav();
+      if(section==='cheat') openCheatSheet();
+      else switchView(section);
+    });
     document.querySelectorAll('[data-back-catalog]').forEach(b => b.addEventListener('click', () => switchView('catalog')));
 
     // Карта OpenStreetMap: одна метка на страну, число внутри — количество стилей.
@@ -3619,6 +3718,106 @@
       const style=e.target.closest('[data-atlas-style]'); if(style){openModal(style.dataset.atlasStyle);return;}
       const toggle=e.target.closest('.atlas-branch-toggle'); if(toggle){const branch=toggle.closest('.atlas-branch');branch.classList.toggle('collapsed');toggle.setAttribute('aria-expanded',String(!branch.classList.contains('collapsed')));const small=toggle.querySelector('small');if(small)small.textContent=small.textContent.replace(/[▾▸]$/,branch.classList.contains('collapsed')?'▸':'▾');}
     });
+
+    // Колесо вкусов: связи строятся строго по tags существующих 144 карточек.
+    const FLAVOR_WHEEL_GROUPS = [
+      {id:'hoppy',name:'Хмель и растения',color:'#9b7830',tags:['Хмелевой','Цитрусовый','Тропический','Хвойный','Травянистый','Цветочный'],desc:'Хмелевые маркеры и растительные оттенки. Цитрусовый, тропический, хвойный и цветочный характер часто связан с сортом хмеля и способом его внесения; в базе HOP DEX отображаются только те стили, где такой маркер уже указан.'},
+      {id:'malt',name:'Солод и обжарка',color:'#a65d28',tags:['Солодовый','Карамельный','Шоколадный','Кофейный','Жженый'],desc:'Солодовая основа: от хлебного и бисквитного впечатления до карамели, кофе и жжёных оттенков. Степень обжарки и состав солода особенно заметно влияют на цвет и аромат.'},
+      {id:'fruit',name:'Фрукты и специи',color:'#b65d45',tags:['Фруктовый','Пряный'],desc:'Фруктовые и пряные ассоциации могут появляться благодаря дрожжевому брожению, сырью и специям. Это широкие маркеры каталога, а не указание на один конкретный фрукт или пряность.'},
+      {id:'sour',name:'Кислотность',color:'#9a8b3c',tags:['Кислый'],desc:'Кислый профиль может формироваться молочнокислыми бактериями, смешанным брожением или добавлением кислых фруктов. Сам по себе маркер не описывает конкретную технологию.'},
+      {id:'body',name:'Тело и баланс',color:'#6e7660',tags:['Мягкий','Сухой','Сладковатый','Горький','Освежающий','Легкий'],desc:'Ощущение тела, сладости, сухости, горечи и свежести. Это не отдельные ингредиенты: на баланс одновременно влияют солод, хмель, дрожжи, вода и технология.'},
+      {id:'special',name:'Крепость и дым',color:'#765b58',tags:['Крепкий','Копченый'],desc:'Особые характеристики: повышенная крепость и дымный характер. Крепость связана с количеством сбраживаемых сахаров и работой дрожжей, а копчёность — с использованием копчёного солода.'}
+    ];
+    let activeFlavorGroup='hoppy';
+    let activeFlavorTag='Хмелевой';
+    function wheelPoint(cx,cy,r,a){const rad=(a-90)*Math.PI/180;return [cx+r*Math.cos(rad),cy+r*Math.sin(rad)];}
+    function wheelArcPath(cx,cy,r1,r2,a1,a2){const p1=wheelPoint(cx,cy,r2,a1),p2=wheelPoint(cx,cy,r2,a2),p3=wheelPoint(cx,cy,r1,a2),p4=wheelPoint(cx,cy,r1,a1);const large=a2-a1>180?1:0;return `M${p1[0]} ${p1[1]} A${r2} ${r2} 0 ${large} 1 ${p2[0]} ${p2[1]} L${p3[0]} ${p3[1]} A${r1} ${r1} 0 ${large} 0 ${p4[0]} ${p4[1]} Z`;}
+    function renderFlavorWheel(){
+      const cx=220,cy=220,r1=62,r2=211,step=360/FLAVOR_WHEEL_GROUPS.length;
+      const labelLines={
+        hoppy:['Хмель и','растения'],malt:['Солод и','обжарка'],fruit:['Фрукты и','специи'],
+        sour:['Кислотность'],body:['Тело и','баланс'],special:['Крепость','и дым']
+      };
+      const sectors=FLAVOR_WHEEL_GROUPS.map((g,i)=>{
+        const a1=i*step+1.1,a2=(i+1)*step-1.1,mid=(a1+a2)/2,[tx,ty]=wheelPoint(cx,cy,137,mid);
+        const lines=labelLines[g.id]||[g.name];
+        const tspans=lines.map((line,j)=>`<tspan x="${tx}" dy="${j===0?0:14}">${line}</tspan>`).join('');
+        return `<g data-wheel-group="${g.id}" role="button" tabindex="0" aria-label="${g.name}"><path class="flavor-wheel-segment ${activeFlavorGroup===g.id?'selected':''}" d="${wheelArcPath(cx,cy,r1,r2,a1,a2)}" fill="${g.color}"/><text class="flavor-wheel-label" x="${tx}" y="${ty-(lines.length-1)*7}">${tspans}</text></g>`;
+      }).join('');
+      document.getElementById('flavorWheelGraphic').innerHTML=`<svg class="flavor-wheel-svg" viewBox="0 0 440 440" role="group" aria-label="Интерактивное колесо вкусов">${sectors}
+        <defs><clipPath id="beerWheelClip"><circle cx="220" cy="220" r="54"/></clipPath><linearGradient id="beerWheelFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8c45b"/><stop offset="1" stop-color="#b95d13"/></linearGradient></defs>
+        <circle class="flavor-wheel-center" cx="220" cy="220" r="56"/>
+        <g clip-path="url(#beerWheelClip)">
+          <rect x="164" y="164" width="112" height="112" fill="#d9b36b" opacity=".28"/>
+          <path d="M166 199 Q190 194 207 199 T274 198 V280 H166Z" fill="url(#beerWheelFill)"/>
+          <path d="M165 195 Q180 187 194 194 T222 193 T250 193 T276 195 V204 Q259 200 245 204 T216 203 T188 204 T165 203Z" fill="#fff8e9"/>
+          <g fill="#fff3d4" opacity=".55"><circle cx="188" cy="232" r="3"/><circle cx="237" cy="246" r="2.5"/><circle cx="215" cy="219" r="2"/><circle cx="254" cy="226" r="2.5"/><circle cx="198" cy="260" r="2"/></g>
+          <path d="M166 195 Q180 187 194 194 T222 193 T250 193 T276 195" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
+        </g>
+      </svg>`;
+      renderFlavorDetail();
+    }
+    function renderFlavorDetail(){
+      const group=FLAVOR_WHEEL_GROUPS.find(g=>g.id===activeFlavorGroup)||FLAVOR_WHEEL_GROUPS[0];
+      if(!group.tags.includes(activeFlavorTag)) activeFlavorTag=group.tags[0];
+      const styles=ALL_STYLES.filter(st=>st.tags.includes(activeFlavorTag));
+      document.getElementById('flavorDetail').innerHTML=`<h3>${group.name}</h3><p>${group.desc}</p><div class="flavor-tags-select">${group.tags.map(tag=>`<button class="flavor-select-chip ${activeFlavorTag===tag?'active':''}" data-flavor-wheel-tag="${tag}">#${tag}</button>`).join('')}</div><div class="section-title">${styles.length} ${styles.length===1?'стиль':'стилей'} с маркером «${activeFlavorTag}»</div><div class="linked-style-list">${styles.length?styles.map(st=>`<button class="linked-style-btn" data-wheel-style="${st.id}"><span>${st.name}</span><small>${st.family} ↗</small></button>`).join(''):'<p>В текущей базе нет стилей с этим маркером.</p>'}</div>`;
+    }
+    document.getElementById('flavorWheelGraphic').addEventListener('click',e=>{const g=e.target.closest('[data-wheel-group]');if(!g)return;activeFlavorGroup=g.dataset.wheelGroup;activeFlavorTag=(FLAVOR_WHEEL_GROUPS.find(x=>x.id===activeFlavorGroup)||FLAVOR_WHEEL_GROUPS[0]).tags[0];renderFlavorWheel();});
+    document.getElementById('flavorWheelGraphic').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-wheel-group]')){e.preventDefault();e.target.closest('[data-wheel-group]').dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+    document.getElementById('flavorDetail').addEventListener('click',e=>{const tag=e.target.closest('[data-flavor-wheel-tag]');if(tag){activeFlavorTag=tag.dataset.flavorWheelTag;renderFlavorDetail();return;}const st=e.target.closest('[data-wheel-style]');if(st)openModal(st.dataset.wheelStyle);});
+
+    // Учебный модуль ингредиентов и технологии.
+    const INGREDIENTS=[
+      {id:'water',iconSVG:'<svg viewBox="0 0 44 44"><path d="M22 5C16 14 11 20 11 27a11 11 0 0 0 22 0C33 20 28 14 22 5Z"/><path d="M17 28c.5 3 2.2 4.5 5 5"/><path d="M7 39h30"/></svg>',name:'Вода',short:'Минералы и баланс',title:'Вода — основа пива',text:'Минеральный состав воды влияет на восприятие горечи, округлость солодового профиля и работу затора. Важны не только отдельные соли, но и общий баланс; универсально «лучшей» воды для всех стилей нет.',effects:['Минеральность','Восприятие горечи','Баланс солода и хмеля'],extra:'Исторически состав воды помогал формировать региональные традиции, но современное пивоварение позволяет корректировать воду под задуманный стиль.',styles:['czech-pilsner','gose','munich-helles']},
+      {id:'malt',iconSVG:'<svg viewBox="0 0 44 44"><path d="M22 39V7M22 14l-8-5M22 20l9-7M22 26l-9-5M22 32l9-6"/><path d="m14 9-1 6 6-1M31 13l-6-1 1-6M13 21l-1 6 6-1M31 26l-6-1 1-6"/></svg>',name:'Солод',short:'Цвет, тело, сладость',title:'Солод — зерновая основа',text:'Чаще всего используют ячмень: его проращивают, сушат и при необходимости обжаривают. Солод даёт крахмал для получения сахаров, а также формирует цвет, плотность и значительную часть вкуса.',effects:['Сбраживаемые сахара','Цвет и тело','Хлебные, карамельные и жареные ноты'],extra:'Базовый светлый солод обеспечивает основу, а карамельные, шоколадные и жжёные виды добавляют оттенки и меняют цвет.',styles:['munich-helles','marzen','munich-dunkel','irish-stout','imperial-stout']},
+      {id:'hops',iconSVG:'<svg viewBox="0 0 44 44"><path d="M22 39V8M22 18c-9-1-13-7-12-11 8-1 13 3 12 11ZM22 25c9-1 13-7 12-11-8-1-13 3-12 11ZM22 32c-8-1-11-5-10-9 7 0 11 3 10 9Z"/><path d="M22 8c-2-3-1-5 0-6 2 2 2 4 0 6Z"/></svg>',name:'Хмель',short:'Горечь и аромат',title:'Хмель — горечь и аромат',text:'Шишки хмеля содержат альфа-кислоты, которые при кипячении изомеризуются и дают горечь. Эфирные масла отвечают за часть ароматического профиля: цитрусовые, хвойные, цветочные и другие оттенки.',effects:['Горечь','Аромат','Помощь в стабильности пива'],extra:'Внесение в начале кипячения обычно усиливает горечь; позднее внесение и сухое охмеление используют прежде всего ради аромата.',styles:['czech-pilsner','german-pils','west-coast-ipa','neipa','apa']},
+      {id:'yeast',iconSVG:'<svg viewBox="0 0 44 44"><path d="M15 8h14M18 8v6l-7 9a12 12 0 0 0 10 18h2a12 12 0 0 0 10-18l-7-9V8"/><path d="M14 26h16"/><circle cx="19" cy="31" r="1.7"/><circle cx="26" cy="35" r="1.4"/><circle cx="25" cy="28" r="1.2"/></svg>',name:'Дрожжи',short:'Брожение и характер',title:'Дрожжи — превращение сусла в пиво',text:'Дрожжи потребляют сбраживаемые сахара и производят алкоголь и углекислый газ. В зависимости от штамма и условий брожения они также формируют эфиры, фенолы и другие ароматические соединения.',effects:['Алкоголь и CO₂','Фруктовые эфиры','Пряные фенолы и сухость'],extra:'Штаммы верхового и низового брожения дают разные профили, но температура, состав сусла и режим брожения тоже очень важны.',styles:['hefeweizen','saison','belgian-tripel','munich-helles','kviek-farmhouse']}
+    ];
+    const PROCESS_STEPS=[
+      {id:'malt',name:'Подготовка солода',title:'1. Подготовка солода',text:'Зерно проращивают, чтобы активировать ферменты, затем сушат. Выбор режима сушки и обжарки влияет на цвет и аромат будущего пива.',effect:['Подготовка ферментов','Цвет','Солодовый аромат']},
+      {id:'mash',name:'Затирание',title:'2. Затирание',text:'Дроблёный солод смешивают с горячей водой. Ферменты расщепляют крахмал на сахара, которые затем смогут сбраживать дрожжи. Температурный режим влияет на состав сусла и полноту тела.',effect:['Сахаристость сусла','Полнота тела','Потенциальная сухость']},
+      {id:'lautering',name:'Фильтрация',title:'3. Фильтрация и промывка',text:'Жидкое сусло отделяют от дробины. Промывка помогает извлечь оставшиеся сахара; аккуратность процесса важна для чистоты вкуса и эффективности.',effect:['Выход экстракта','Чистота сусла']},
+      {id:'boil',name:'Кипячение',title:'4. Кипячение и охмеление',text:'Сусло кипятят для стерилизации и технологической стабилизации. В это время добавляют хмель: ранние внесения дают больше горечи, поздние — больше аромата.',effect:['Горечь','Аромат хмеля','Стабильность сусла']},
+      {id:'ferment',name:'Брожение',title:'5. Брожение',text:'Дрожжи перерабатывают сахара в алкоголь и CO₂. Температура, штамм и продолжительность брожения влияют на эфиры, фенолы, остаточную сладость и чистоту профиля.',effect:['Алкоголь и газ','Эфиры и фенолы','Сухость и баланс']},
+      {id:'mature',name:'Созревание',title:'6. Созревание и упаковка',text:'Пиво выдерживают, чтобы вкус стабилизировался, а дрожжи и взвесь осели. Затем его фильтруют или оставляют нефильтрованным, карбонизируют и упаковывают.',effect:['Сглаживание вкуса','Прозрачность или мутность','Карбонизация']}
+    ];
+    let activeIngredient='water',activeProcess='malt';
+    function linkedStylesHtml(ids){const found=ids.map(id=>ALL_STYLES.find(st=>st.id===id)).filter(Boolean);return found.length?`<div class="linked-style-list">${found.map(st=>`<button class="linked-style-btn" data-learning-style="${st.id}"><span>${st.name}</span><small>${st.family} ↗</small></button>`).join('')}</div>`:'';}
+    function renderIngredients(){
+      document.getElementById('ingredientGrid').innerHTML=INGREDIENTS.map(x=>`<button class="ingredient-card ${activeIngredient===x.id?'active':''}" data-ingredient="${x.id}"><span class="ingredient-art" aria-hidden="true">${x.iconSVG}</span><strong>${x.name}</strong><small>${x.short}</small></button>`).join('');
+      const x=INGREDIENTS.find(v=>v.id===activeIngredient)||INGREDIENTS[0];
+      document.getElementById('ingredientDetail').innerHTML=`<h3>${x.title}</h3><p>${x.text}</p><div class="effect-pills">${x.effects.map(v=>`<span>${v}</span>`).join('')}</div><p>${x.extra}</p> `;
+      document.getElementById('processFlow').innerHTML=PROCESS_STEPS.map((x,i)=>`<button class="process-step ${activeProcess===x.id?'active':''}" data-process="${x.id}">${i+1}. ${x.name}</button>`).join('');
+      const step=PROCESS_STEPS.find(x=>x.id===activeProcess)||PROCESS_STEPS[0];
+      document.getElementById('processDetail').innerHTML=`<h3>${step.title}</h3><p>${step.text}</p><div class="effect-pills">${step.effect.map(v=>`<span>${v}</span>`).join('')}</div>`;
+    }
+    document.getElementById('ingredientGrid').addEventListener('click',e=>{const b=e.target.closest('[data-ingredient]');if(!b)return;activeIngredient=b.dataset.ingredient;renderIngredients();});
+    document.getElementById('processFlow').addEventListener('click',e=>{const b=e.target.closest('[data-process]');if(!b)return;activeProcess=b.dataset.process;renderIngredients();});
+    document.getElementById('ingredientsView').addEventListener('click',e=>{const b=e.target.closest('[data-learning-style]');if(b)openModal(b.dataset.learningStyle);});
+
+    // Историческая шкала. Ранние археологические интерпретации обозначены как вероятные, не как доказанный рецепт современного пива.
+    const BEER_HISTORY=[
+      {id:'prehistory',date:'Около 13 000 лет назад',title:'Ранние следы ферментированных напитков',text:'В пещере Ракефет на территории современного Израиля исследователи обнаружили следы обработки и хранения растений, включая солодовые злаки, в каменных ступах. Авторы исследования 2018 года интерпретируют находки как возможное приготовление зернового пивоподобного напитка для ритуальных пиршеств.',caveat:'Это археологическая интерпретация: речь не о рецепте и не о напитке, идентичном современному пиву. Самые ранние следы ферментации и их трактовка остаются предметом научной дискуссии.',source:'<a href="https://doi.org/10.1016/j.jasrep.2018.08.008" target="_blank" rel="noopener noreferrer">Liu et al., Journal of Archaeological Science: Reports, 2018 ↗</a>',styles:[]},
+      {id:'antiquity',date:'V–IV тысячелетия до н. э. и позже',title:'Пиво в Месопотамии и Египте',text:'По мере развития оседлых обществ свидетельств производства и употребления зерновых ферментированных напитков становится больше. В Месопотамии и Египте пиво было частью повседневного рациона, хозяйства и ритуалов; его варили из злаков, а рецепты и вкус заметно отличались от современных.',caveat:'Древние напитки часто были мутными, плотными и могли включать хлебное сырьё, финики и другие добавки. Современные стили нельзя напрямую отождествлять с ними.',styles:['gruit','sahti']},
+      {id:'middle',date:'Раннее и позднее Средневековье',title:'Травы, монастыри и распространение хмеля',text:'В разных регионах для ароматизации использовали смеси трав и специй, известные под общим названием gruit. Документы и археологические находки указывают на использование хмеля в европейском пивоварении в раннем Средневековье; письменные свидетельства и распространение практики различаются по регионам. Монастырские и городские хозяйства сыграли важную роль в развитии производства.',caveat:'Хмель не появился в один момент и не вытеснил травяные смеси повсеместно сразу: переход был постепенным и регионально неодинаковым.',source:'<a href="https://link.springer.com/article/10.1007/s12231-021-09528-1" target="_blank" rel="noopener noreferrer">Обзор истории и использования хмеля ↗</a>',styles:['gruit','sahti','piwo-grodziskie']},
+      {id:'lager',date:'XV–XVII века',title:'Развитие низового брожения и лагеров',text:'В Центральной Европе постепенно закреплялись практики холодного брожения и выдержки. Низовое брожение и хранение при низких температурах помогали получать более чистое и стабильное пиво. Эти традиции стали важной основой будущего распространения лагеров.',caveat:'Современные лагеры — результат долгого развития технологий и дрожжевых культур, а не одномоментное изобретение одного пивовара.',styles:['munich-helles','munich-dunkel','traditional-bock','czech-pale-lager']},
+      {id:'industrial',date:'XIX век',title:'Промышленная революция и научное пивоварение',text:'Развитие железных дорог, промышленного охлаждения, микробиологии и контроля брожения изменило масштаб и стабильность производства. В XIX веке сформировались многие узнаваемые современные лагерные стили; Пильзень стал важной точкой отсчёта для светлого прозрачного пилснера.',caveat:'Промышленное пивоварение не уничтожило региональные традиции: оно сосуществовало с ними и постепенно меняло доступность и масштаб производства.',styles:['czech-pilsner','german-pils','vienna-lager','dortmunder-export','english-porter']},
+      {id:'modern',date:'XX век',title:'Массовые лагеры и новые технологические возможности',text:'Холодильное оборудование, стандартизация, новые методы фильтрации и упаковки способствовали международному распространению светлых лагеров. Одновременно сохранялись и развивались региональные эли, стауты, пшеничные и кислые традиции.',caveat:'История XX века неоднородна: массовый рынок рос, но локальные пивоварни и традиционные стили не исчезли.',styles:['american-lager','international-amber-lager','irish-stout','hefeweizen','belgian-tripel']},
+      {id:'craft',date:'С 1970-х годов до наших дней',title:'Крафтовая революция и возвращение разнообразия',text:'Небольшие независимые пивоварни стали активнее экспериментировать с охмелением, дрожжами, фруктами, специями, выдержкой в бочках и смешанным брожением. В результате получили широкое распространение современные интерпретации IPA, кислые эли и десертные стауты.',caveat:'Крафтовое пивоварение не сводится к одному национальному движению: развитие шло в разных странах и опиралось как на эксперименты, так и на переосмысление старых традиций.',styles:['apa','west-coast-ipa','neipa','pastry-stout','smoothie-sour','saison']}
+    ];
+    let activeHistoryEra='prehistory';
+    function renderBeerHistory(){
+      document.getElementById('historyTimeline').innerHTML=BEER_HISTORY.map((x,i)=>`<button class="history-era ${activeHistoryEra===x.id?'active':''}" data-history-era="${x.id}">${i+1}. ${x.date}</button>`).join('');
+      const x=BEER_HISTORY.find(v=>v.id===activeHistoryEra)||BEER_HISTORY[0];
+      document.getElementById('historyContent').innerHTML=`<div class="history-date">${x.date}</div><h3>${x.title}</h3><p>${x.text}</p><div class="history-caveat">${x.caveat}</div>${x.source?`<p class="history-source">Источник: ${x.source}</p>`:''}${x.styles.length?`<div class="section-title">Стили из каталога, связанные с эпохой или традицией</div>${linkedStylesHtml(x.styles)}`:''}`;
+    }
+    document.getElementById('historyTimeline').addEventListener('click',e=>{const b=e.target.closest('[data-history-era]');if(!b)return;activeHistoryEra=b.dataset.historyEra;renderBeerHistory();});
+    document.getElementById('historyContent').addEventListener('click',e=>{const b=e.target.closest('[data-learning-style]');if(b)openModal(b.dataset.learningStyle);});
+
+    // Отрисовка новых модулей при первом открытии разделов.
+    const originalSwitchView=switchView;
+    switchView=function(name){originalSwitchView(name);if(name==='flavors')renderFlavorWheel();if(name==='ingredients')renderIngredients();if(name==='history')renderBeerHistory();};
 
     renderFilters();
     renderCards();
