@@ -212,6 +212,52 @@
 
     .theme-btn:active { transform: scale(0.94); }
 
+
+    /* Редакционный блок цитат HOP DEX */
+    .quote-banner{
+      position:relative;display:flex;flex-direction:column;align-items:stretch;
+      min-height:126px;margin:2px 0 17px;padding:5px 1px 0;
+      border:0;border-radius:0;background:transparent;box-shadow:none;
+      overflow:hidden;
+    }
+    .quote-banner:before{display:none}
+    .quote-main{flex:1;min-width:0;padding:0 2px}
+    .quote-text{
+      color:var(--text-main);font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(20px,3.2vw,27px);font-weight:600;
+      line-height:1.2;letter-spacing:-.45px;overflow-wrap:anywhere;
+      transition:opacity .24s ease,transform .32s cubic-bezier(.2,.75,.25,1);
+    }
+    .quote-text .quote-accent{color:var(--accent);font-style:italic}
+    .quote-text.is-changing{opacity:0;transform:translateX(-16px)}
+    .quote-author{
+      margin-top:10px;color:var(--text-muted);font-size:10px;
+      line-height:1.3;font-weight:650;letter-spacing:.45px;
+      transition:opacity .2s ease,transform .28s ease;
+    }
+    .quote-author.is-changing{opacity:0;transform:translateX(-10px)}
+    .quote-controls{display:flex;align-items:center;justify-content:flex-end;gap:7px;
+      flex:none;margin-top:8px;padding-right:2px}
+    .quote-arrow{
+      width:28px;height:28px;display:grid;place-items:center;
+      border:1px solid var(--border);border-radius:50%;
+      background:var(--accent-soft);color:var(--accent);
+      font:inherit;font-size:17px;line-height:1;cursor:pointer;
+      transition:background .18s ease,transform .15s ease,border-color .18s ease;
+    }
+    .quote-arrow:active{transform:scale(.9);background:var(--accent);color:#fff}
+    .quote-arrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    @media(max-width:420px){
+      .quote-banner{min-height:120px;margin-bottom:15px;padding-top:3px}
+      .quote-text{font-size:21px;line-height:1.19}
+      .quote-author{margin-top:8px}
+      .quote-controls{margin-top:7px}
+      .quote-arrow{width:27px;height:27px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .quote-text,.quote-author{transition:none}
+    }
+
     .search-box {
       position: relative;
       margin-bottom: 12px;
@@ -889,6 +935,16 @@
 
 
     <section id="catalogView" class="app-view active">
+    <section class="quote-banner" id="quoteBanner" aria-label="Пивные цитаты" aria-live="polite">
+      <div class="quote-main">
+        <div class="quote-text" id="quoteText">Хорошее пиво не торопит. Оно предлагает присесть.</div>
+        <div class="quote-author" id="quoteAuthor">HOP DEX</div>
+      </div>
+      <div class="quote-controls" aria-label="Переключение цитат">
+        <button class="quote-arrow" id="quotePrev" type="button" aria-label="Предыдущая цитата">‹</button>
+        <button class="quote-arrow" id="quoteNext" type="button" aria-label="Следующая цитата">›</button>
+      </div>
+    </section>
     <nav class="home-shortcuts" aria-label="Разделы HOP DEX">
       <button class="home-shortcut home-shortcut-doodle" type="button" data-section="doodle"><span>Doodle Beer</span><i class="shortcut-arrow" aria-hidden="true">↗</i></button>
       <button class="home-shortcut" type="button" data-section="map"><span>Карта</span><i class="shortcut-arrow" aria-hidden="true">↗</i></button>
@@ -4164,6 +4220,90 @@
     renderFilters();
     renderCards();
     updateBackToTop();
-  </script>
+  
+    // Баннер HOP DEX: редакционная подача авторских афоризмов и исторических цитат.
+    (function initQuoteBanner(){
+      const quoteText = document.getElementById('quoteText');
+      const quoteAuthor = document.getElementById('quoteAuthor');
+      const prev = document.getElementById('quotePrev');
+      const next = document.getElementById('quoteNext');
+      if(!quoteText || !quoteAuthor || !prev || !next) return;
+
+      const quotes = [
+        {text:'Хорошее пиво не торопит. Оно предлагает присесть.',accent:'предлагает присесть',author:'HOP DEX'},
+        {text:'Пиво — это не просто напиток. Это культура, у которой есть вкус.',accent:'есть вкус',author:'HOP DEX'},
+        {text:'Не обязательно искать повод. Иногда достаточно хорошего вечера.',accent:'хорошего вечера',author:'HOP DEX'},
+        {text:'Не всё горькое — плохо. Иногда это просто хороший IPA.',accent:'хороший IPA',author:'HOP DEX'},
+        {text:'Пена оседает. Впечатления остаются.',accent:'Впечатления остаются',author:'HOP DEX'},
+        {text:'Жизнь слишком коротка для безвкусного пива.',accent:'безвкусного пива',author:'HOP DEX'},
+        {text:'Пиво не решает проблемы. Но и чай не решает.',accent:'чай не решает',author:'HOP DEX'},
+        {text:'Четыре ингредиента. Тысячи характеров. Бесконечное пространство для открытий.',accent:'Тысячи характеров',author:'HOP DEX'},
+        {text:'Пивоварение — это наука, которая научилась приносить удовольствие.',accent:'приносить удовольствие',author:'HOP DEX'},
+        {text:'Мир велик. И в нём ещё столько сортов.',accent:'столько сортов',author:'HOP DEX'},
+        {text:'В поисках идеального пива главное — не останавливаться.',accent:'не останавливаться',author:'HOP DEX'},
+        {text:'Кварта эля — достойное блюдо для короля.',accent:'для короля',author:'Уильям Шекспир · «Зимняя сказка»'},
+        {text:'Невозможно быть настоящей страной без собственного пива и авиакомпании.',accent:'собственного пива',author:'Фрэнк Заппа'},
+        {text:'Величайшее изобретение человечества — пиво. Колесо тоже неплохо, но с пиццей оно сочетается гораздо хуже.',accent:'пиво',author:'Дэйв Барри'},
+        {text:'Мистер редактор, я ухожу, когда закрывается паб.',accent:'закрывается паб',author:'Уинстон Черчилль'},
+        {text:'У пива есть интеллект. Как жаль, что столько идиотов его пьют.',accent:'есть интеллект',author:'Рэй Брэдбери · «The Watchful Poker Chip of H. Matisse»'},
+        {text:'В семье трудящегося человека хорошее пиво, в котором есть немного жизни, — это всё, что обычно нужно.',accent:'немного жизни',author:'Уильям Коббетт · «Cottage Economy»'}
+      ];
+
+      let index = 0;
+      let timer = null;
+      let swapTimer = null;
+      let direction = 1;
+      const delay = 9000;
+
+      function paintQuote(item){
+        quoteText.replaceChildren();
+        const phrase = item.accent || '';
+        const at = phrase ? item.text.indexOf(phrase) : -1;
+        if(at < 0){
+          quoteText.textContent = item.text;
+          return;
+        }
+        quoteText.append(document.createTextNode(item.text.slice(0,at)));
+        const mark = document.createElement('span');
+        mark.className = 'quote-accent';
+        mark.textContent = phrase;
+        quoteText.append(mark,document.createTextNode(item.text.slice(at+phrase.length)));
+      }
+      function render(){
+        quoteText.classList.add('is-changing');
+        quoteAuthor.classList.add('is-changing');
+        window.clearTimeout(swapTimer);
+        swapTimer = window.setTimeout(()=>{
+          paintQuote(quotes[index]);
+          quoteAuthor.textContent = quotes[index].author;
+          quoteText.classList.remove('is-changing');
+          quoteAuthor.classList.remove('is-changing');
+        }, 190);
+      }
+      function step(dir){
+        direction = dir;
+        quoteText.style.transform = dir < 0 ? 'translateX(16px)' : '';
+        index = (index + dir + quotes.length) % quotes.length;
+        render();
+        restart();
+      }
+      function stop(){
+        if(timer !== null){window.clearInterval(timer);timer=null;}
+      }
+      function start(){
+        stop();
+        if(!document.hidden) timer = window.setInterval(()=>step(1),delay);
+      }
+      function restart(){start();}
+
+      prev.addEventListener('click',()=>step(-1));
+      next.addEventListener('click',()=>step(1));
+      document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+      paintQuote(quotes[index]);
+      quoteAuthor.textContent = quotes[index].author;
+      start();
+    })();
+
+</script>
 </body>
 </html>
